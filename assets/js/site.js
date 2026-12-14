@@ -1,0 +1,134 @@
+/* Renders the credits, projects and project pages from data/site.js. */
+(function () {
+  const S = window.SITE;
+  const $ = (sel, el = document) => el.querySelector(sel);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const visible = S.projects.filter((p) => !p.hidden);
+  const url = (p) => 'project.html?p=' + encodeURIComponent(p.slug);
+
+  // A project's cover: its cover image, else its first image, else its first video.
+  function coverHTML(p, cls = '') {
+    const src = p.cover || (p.media.find((m) => m.img) || {}).img;
+    if (src) return `<img src="${esc(src)}" alt="${esc(p.title)}" loading="lazy" class="${cls}">`;
+    const v = p.media.find((m) => m.video);
+    if (v) return `<video src="${esc(v.video)}" muted loop playsinline autoplay preload="metadata" aria-label="${esc(p.title)}" class="${cls}"></video>`;
+    return '';
+  }
+
+  function card(p, big) {
+    return `<a class="card${big ? ' big' : ''}" href="${url(p)}"><div class="frame">${coverHTML(p)}</div>
+      <div class="cap"><b>${esc(p.cardTitle || p.title)}</b><span class="label">${esc(p.tool)}</span></div></a>`;
+  }
+
+  // Shared bits on every page
+  document.querySelectorAll('[data-email]').forEach((a) => { a.href = 'mailto:' + S.email; });
+  const social = $('#social');
+  if (social) social.innerHTML = S.social.map((s) => `<a href="${esc(s.url)}">${esc(s.label)}</a>`).join('');
+  const year = $('#year');
+  if (year) year.textContent = new Date().getFullYear();
+
+  // Reel dialog
+  const reel = $('#reel');
+  document.querySelectorAll('[data-reel]').forEach((b) => b.addEventListener('click', () => {
+    if (!reel) return;
+    $('.embed', reel).innerHTML = `<iframe src="https://player.vimeo.com/video/${esc(S.reel.vimeo)}?autoplay=1&title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Showreel"></iframe>`;
+    reel.showModal();
+  }));
+  if (reel) {
+    const shut = () => { reel.close(); };
+    $('.close', reel).addEventListener('click', shut);
+    reel.addEventListener('close', () => { $('.embed', reel).innerHTML = ''; });
+    reel.addEventListener('click', (e) => { if (e.target === reel) shut(); });
+  }
+
+  // Home: hero video
+  const hero = $('#hero-media');
+  if (hero) {
+    hero.innerHTML = `<video src="${esc(S.heroVideo)}" poster="${esc(S.heroPoster)}" muted loop playsinline autoplay aria-hidden="true"></video>`;
+  }
+
+  // Home: credits with poster preview
+  const list = $('#credit-list');
+  if (list) {
+    list.innerHTML = S.credits.map((c, i) => `<li class="credit${i === 0 ? ' active' : ''}" data-i="${i}">
+      <img src="${esc(c.poster)}" alt="" loading="lazy"><span class="t">${esc(c.title)}</span><span class="m">${esc(c.type)} · ${esc(c.year)}</span></li>`).join('');
+    const img = $('#poster-img'), cap = $('#poster-cap');
+    const show = (i) => {
+      const c = S.credits[i];
+      img.src = c.poster; img.alt = c.title + ' poster';
+      cap.textContent = `${c.title} · ${c.type} · ${c.year}`;
+      list.querySelectorAll('.credit').forEach((el) => el.classList.toggle('active', +el.dataset.i === i));
+    };
+    list.addEventListener('mouseover', (e) => { const li = e.target.closest('.credit'); if (li) show(+li.dataset.i); });
+    show(0);
+  }
+
+  // Home: featured projects
+  const feat = $('#featured');
+  if (feat) {
+    const f = visible.filter((p) => p.featured).sort((a, b) => a.featured - b.featured);
+    const rest = visible.filter((p) => !p.featured);
+    const [a, b, c, ...others] = f;
+    feat.innerHTML =
+      (a ? card(a, true) : '') +
+      (b || c ? `<div class="stack">${b ? card(b) : ''}${c ? card(c) : ''}</div>` : '') +
+      others.map((p) => card(p)).join('') +
+      `<a class="more" href="projects.html"><span class="h">More projects</span>
+        <p>${rest.map((p) => esc(p.title)).join(' · ')}</p><span class="go">See all projects →</span></a>`;
+  }
+
+  // Courses
+  const courses = $('#course-imgs');
+  if (courses) courses.outerHTML = S.courses.map((c) => `<img src="${esc(c.img)}" alt="${esc(c.alt)}" loading="lazy">`).join('');
+  document.querySelectorAll('[data-skillshare]').forEach((a) => { a.href = S.skillshare; });
+
+  // All projects page, with filters
+  const all = $('#all-projects');
+  if (all) {
+    const tags = ['All', ...new Set(visible.flatMap((p) => p.tags || []))];
+    const bar = $('#filters');
+    const render = (t) => {
+      all.innerHTML = visible.filter((p) => t === 'All' || (p.tags || []).includes(t)).map((p) => card(p)).join('');
+      bar.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.t === t));
+    };
+    bar.innerHTML = tags.map((t) => `<button type="button" data-t="${esc(t)}">${esc(t)}</button>`).join('');
+    bar.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) render(b.dataset.t); });
+    render(new URLSearchParams(location.search).get('tag') || 'All');
+  }
+
+  // Single project page
+  const page = $('#project');
+  if (page) {
+    const slug = new URLSearchParams(location.search).get('p');
+    const i = visible.findIndex((p) => p.slug === slug);
+    if (i < 0) { location.replace('projects.html'); return; }
+    const p = visible[i];
+    document.title = `${p.title} — Rany Bechara`;
+    const media = p.media.map((m, n) => {
+      const wide = n === 0 ? ' class="wide"' : '';
+      const cap = m.caption ? `<figcaption>${esc(m.caption)}</figcaption>` : '';
+      if (m.img) return `<figure${wide}><img src="${esc(m.img)}" alt="${esc(m.caption || p.title)}" loading="${n ? 'lazy' : 'eager'}">${cap}</figure>`;
+      if (m.video) return `<figure${wide}><video src="${esc(m.video)}" muted loop playsinline autoplay controls preload="metadata"></video>${cap}</figure>`;
+      if (m.youtube) return `<figure class="wide"><div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/${esc(m.youtube)}" title="${esc(p.title)} video" allowfullscreen loading="lazy"></iframe></div>${cap}</figure>`;
+      if (m.vimeo) return `<figure class="wide"><div class="embed"><iframe src="https://player.vimeo.com/video/${esc(m.vimeo)}" title="${esc(p.title)} video" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>${cap}</figure>`;
+      return '';
+    }).join('');
+    const facts = Object.entries(p.details || {}).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('') +
+      (p.links || []).map((l) => `<dt>Link</dt><dd><a href="${esc(l.url)}">${esc(l.label)}</a></dd>`).join('');
+    const prev = visible[(i - 1 + visible.length) % visible.length];
+    const next = visible[(i + 1) % visible.length];
+    // body paragraphs may hold simple links written in data/site.js
+    page.innerHTML = `
+      <a class="label" href="projects.html">← All projects</a>
+      <div class="top">
+        <div><span class="label">${esc((p.tags || []).join(' · '))}</span><h1>${esc(p.title)}</h1></div>
+        <div class="summary"><p>${esc(p.summary)}</p>${(p.body || []).map((t) => `<p>${t}</p>`).join('')}</div>
+      </div>
+      <div class="media">${media}</div>
+      ${facts ? `<dl class="facts">${facts}</dl>` : ''}
+      <nav class="pager" aria-label="More projects">
+        <a href="${url(prev)}">${coverHTML(prev)}<span class="n"><span class="label">← Previous</span><b>${esc(prev.title)}</b></span></a>
+        <a class="next" href="${url(next)}"><span class="n"><span class="label">Next →</span><b>${esc(next.title)}</b></span>${coverHTML(next)}</a>
+      </nav>`;
+  }
+})();
