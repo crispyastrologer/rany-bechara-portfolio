@@ -6,13 +6,25 @@
   const visible = S.projects.filter((p) => !p.hidden);
   const url = (p) => 'project.html?p=' + encodeURIComponent(p.slug);
 
-  // A project's cover: its cover image, else its first image, else its first video.
+  // Looping clips (converted GIFs) load and play only while on screen.
+  const poster = (src) => src.replace(/\.mp4$/, '.jpg');
+  const loop = (src, cls = '', label = '') =>
+    `<video class="${cls}" data-src="${esc(src)}" poster="${esc(poster(src))}" muted loop playsinline preload="none"${label ? ` aria-label="${esc(label)}"` : ' aria-hidden="true"'}></video>`;
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
+    entries.forEach(({ target: v, isIntersecting }) => {
+      if (isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
+    });
+  }, { rootMargin: '200px' }) : null;
+  const watch = (root = document) => root.querySelectorAll('video[data-src]').forEach((v) => {
+    if (io && !matchMedia('(prefers-reduced-motion: reduce)').matches) io.observe(v); else v.src = v.dataset.src;
+  });
+
+  // A project's cover: its cover (image or clip), else its first image or video.
   function coverHTML(p, cls = '') {
-    const src = p.cover || (p.media.find((m) => m.img) || {}).img;
-    if (src) return `<img src="${esc(src)}" alt="${esc(p.title)}" loading="lazy" class="${cls}">`;
-    const v = p.media.find((m) => m.video);
-    if (v) return `<video src="${esc(v.video)}" muted loop playsinline autoplay preload="metadata" aria-label="${esc(p.title)}" class="${cls}"></video>`;
-    return '';
+    const first = p.media.find((m) => m.img || m.video) || {};
+    const src = p.cover || first.img || first.video;
+    if (!src) return '';
+    return /\.mp4$/.test(src) ? loop(src, cls, p.title) : `<img src="${esc(src)}" alt="${esc(p.title)}" loading="lazy" class="${cls}">`;
   }
 
   function card(p, big) {
@@ -44,7 +56,7 @@
   // Home: hero video
   const hero = $('#hero-media');
   if (hero) {
-    hero.innerHTML = `<video src="${esc(S.heroVideo)}" poster="${esc(S.heroPoster)}" muted loop playsinline autoplay aria-hidden="true"></video>`;
+    hero.innerHTML = `<video src="${esc(S.heroVideo)}" poster="${esc(S.heroPoster)}" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>`;
   }
 
   // Home: credits with poster preview
@@ -75,6 +87,7 @@
       others.map((p) => card(p)).join('') +
       `<a class="more" href="projects.html"><span class="h">More projects</span>
         <p>${rest.map((p) => esc(p.title)).join(' · ')}</p><span class="go">See all projects →</span></a>`;
+    watch(feat);
   }
 
   // Courses
@@ -89,6 +102,7 @@
     const bar = $('#filters');
     const render = (t) => {
       all.innerHTML = visible.filter((p) => t === 'All' || (p.tags || []).includes(t)).map((p) => card(p)).join('');
+      watch(all);
       bar.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.t === t));
     };
     bar.innerHTML = tags.map((t) => `<button type="button" data-t="${esc(t)}">${esc(t)}</button>`).join('');
@@ -108,7 +122,8 @@
       const wide = n === 0 ? ' class="wide"' : '';
       const cap = m.caption ? `<figcaption>${esc(m.caption)}</figcaption>` : '';
       if (m.img) return `<figure${wide}><img src="${esc(m.img)}" alt="${esc(m.caption || p.title)}" loading="${n ? 'lazy' : 'eager'}">${cap}</figure>`;
-      if (m.video) return `<figure${wide}><video src="${esc(m.video)}" muted loop playsinline autoplay controls preload="metadata"></video>${cap}</figure>`;
+      if (m.video && /\/v\d+\.mp4$/.test(m.video)) return `<figure${wide}><video src="${esc(m.video)}" poster="${esc(m.poster || poster(m.video))}" controls playsinline preload="metadata"></video>${cap}</figure>`;
+      if (m.video) return `<figure${wide}>${loop(m.video, '', m.caption || p.title)}${cap}</figure>`;
       if (m.youtube) return `<figure class="wide"><div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/${esc(m.youtube)}" title="${esc(p.title)} video" allowfullscreen loading="lazy"></iframe></div>${cap}</figure>`;
       if (m.vimeo) return `<figure class="wide"><div class="embed"><iframe src="https://player.vimeo.com/video/${esc(m.vimeo)}" title="${esc(p.title)} video" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>${cap}</figure>`;
       return '';
@@ -130,5 +145,6 @@
         <a href="${url(prev)}">${coverHTML(prev)}<span class="n"><span class="label">← Previous</span><b>${esc(prev.title)}</b></span></a>
         <a class="next" href="${url(next)}"><span class="n"><span class="label">Next →</span><b>${esc(next.title)}</b></span>${coverHTML(next)}</a>
       </nav>`;
+    watch(page);
   }
 })();
