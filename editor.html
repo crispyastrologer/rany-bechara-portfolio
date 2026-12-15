@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Site editor — Rany Bechara</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  :root { --bg:#0C0D0F; --panel:#17191C; --ink:#EDEDED; --muted:#8A8F98; --line:rgba(255,255,255,.1); --ok:#7BD88F; }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 Inter, system-ui, sans-serif; }
+  header { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; padding: 16px 28px; background: rgba(12,13,15,.92); border-bottom: 1px solid var(--line); backdrop-filter: blur(10px); }
+  h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -.03em; text-transform: uppercase; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  button { font: inherit; font-weight: 600; border: 1px solid var(--line); background: var(--panel); color: var(--ink); padding: 10px 16px; border-radius: 999px; cursor: pointer; min-height: 44px; }
+  button.primary { background: #fff; color: #0C0D0F; border-color: #fff; }
+  button:disabled { opacity: .4; cursor: default; }
+  #status { font-size: 13px; color: var(--muted); }
+  #status.ok { color: var(--ok); }
+  main { padding: 28px; max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
+  .help { color: var(--muted); max-width: 760px; margin: 0; }
+  h2 { margin: 0 0 6px; font-size: 26px; letter-spacing: -.02em; }
+  .label { font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .zone { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; padding: 18px; border: 1px dashed var(--line); min-height: 160px; }
+  .zone.over { border-color: #fff; background: rgba(255,255,255,.03); }
+  .item { position: relative; background: var(--panel); border: 1px solid var(--line); cursor: grab; display: flex; flex-direction: column; }
+  .item.dragging { opacity: .4; }
+  .item .thumb { position: relative; aspect-ratio: 4 / 3; background: #000; overflow: hidden; }
+  .item img, .item video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .item .badge { position: absolute; top: 8px; left: 8px; background: #fff; color: #000; font-weight: 800; font-size: 13px; min-width: 26px; height: 26px; border-radius: 13px; display: grid; place-items: center; padding: 0 8px; }
+  .item .badge.big { padding: 0 10px; }
+  .item .body { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 6px; }
+  .item input { width: 100%; font: inherit; font-size: 14px; color: var(--ink); background: transparent; border: 1px solid transparent; border-radius: 4px; padding: 4px 6px; }
+  .item input:hover, .item input:focus { border-color: var(--line); background: #0f1113; outline: none; }
+  .item input.tool { font-family: "JetBrains Mono", monospace; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  .item .row { display: flex; gap: 8px; }
+  .item .row button { flex: 1; padding: 6px 10px; min-height: 36px; font-size: 13px; font-weight: 500; }
+  dialog { width: min(980px, 94vw); max-height: 88vh; background: var(--panel); color: var(--ink); border: 1px solid var(--line); padding: 24px; }
+  dialog::backdrop { background: rgba(0,0,0,.75); }
+  .picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px; margin: 16px 0; }
+  .pick { padding: 0; border: 2px solid transparent; border-radius: 0; background: #000; aspect-ratio: 4 / 3; overflow: hidden; min-height: 0; }
+  .pick.on { border-color: #fff; }
+  .pick img, .pick video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .pick .kind { position: absolute; }
+  .note { font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Site editor</h1>
+  <div class="actions">
+    <span id="status">Not connected to your site folder yet</span>
+    <button id="connect" class="primary" type="button">Open my site folder</button>
+    <button id="save" type="button" disabled>Save changes</button>
+    <a href="index.html" target="_blank"><button type="button">View site ↗</button></a>
+  </div>
+</header>
+
+<main>
+  <p class="help">Drag projects into <b>On the home page</b> and drag to reorder them. Number 1 is the big card. Click a title or label to rename it, and use <b>Change picture</b> to pick the card's image or clip. When you're done, press <b>Save changes</b>, then refresh the site to see it.</p>
+
+  <section>
+    <h2>On the home page</h2>
+    <p class="label">1 is the large card · 2 and 3 sit beside it · the rest follow</p>
+    <div id="featured" class="zone" data-zone="featured"></div>
+  </section>
+
+  <section>
+    <h2>All other projects</h2>
+    <p class="label">Shown only on the All projects page</p>
+    <div id="others" class="zone" data-zone="others"></div>
+  </section>
+</main>
+
+<dialog id="picker">
+  <h2 id="pick-title">Choose a picture</h2>
+  <p class="note" id="pick-note"></p>
+  <div id="picks" class="picks"></div>
+  <div class="actions"><button id="pick-cancel" type="button">Close</button></div>
+</dialog>
+
+<script src="data/site.js"></script>
+<script>
+{
+  const S = window.SITE;
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  let dir = null, dirty = false;
+
+  // Working order: featured first (by number), then the rest in file order.
+  let featured = S.projects.filter((p) => p.featured).sort((a, b) => a.featured - b.featured);
+  let others = S.projects.filter((p) => !p.featured);
+
+  const coverOf = (p) => p.cover || (p.media.find((m) => m.img || m.video) || {}).img || (p.media.find((m) => m.video) || {}).video || '';
+  const visual = (src) => /\.mp4$/.test(src)
+    ? `<video src="${esc(src)}" poster="${esc(src.replace(/\.mp4$/, '.jpg'))}" muted loop playsinline preload="none" onmouseenter="this.play()" onmouseleave="this.pause()"></video>`
+    : `<img src="${esc(src)}" alt="" loading="lazy">`;
+
+  function itemHTML(p, i, zone) {
+    const badge = zone === 'featured' ? `<span class="badge">${i + 1}${i === 0 ? ' · big' : ''}</span>` : '';
+    return `<div class="item" draggable="true" data-slug="${esc(p.slug)}">
+      <div class="thumb">${visual(coverOf(p))}${badge}</div>
+      <div class="body">
+        <input aria-label="Card title" data-f="cardTitle" value="${esc(p.cardTitle || p.title)}">
+        <input aria-label="Label" class="tool" data-f="tool" value="${esc(p.tool || '')}">
+        <div class="row">
+          <button type="button" data-act="pick">Change picture</button>
+          <button type="button" data-act="move">${zone === 'featured' ? 'Remove' : 'Add to home'}</button>
+        </div>
+      </div></div>`;
+  }
+
+  function render() {
+    $('#featured').innerHTML = featured.map((p, i) => itemHTML(p, i, 'featured')).join('') || '<p class="note">Drag projects here.</p>';
+    $('#others').innerHTML = others.map((p, i) => itemHTML(p, i, 'others')).join('');
+  }
+
+  function changed() { dirty = true; $('#save').disabled = false; setStatus('Unsaved changes'); }
+  function setStatus(t, ok) { const s = $('#status'); s.textContent = t; s.className = ok ? 'ok' : ''; }
+  const find = (slug) => S.projects.find((p) => p.slug === slug);
+
+  // Drag and drop between and within the two zones
+  let dragSlug = null;
+  document.addEventListener('dragstart', (e) => { const it = e.target.closest('.item'); if (!it) return; dragSlug = it.dataset.slug; it.classList.add('dragging'); e.dataTransfer.effectAllowed = 'move'; });
+  document.addEventListener('dragend', (e) => { e.target.closest?.('.item')?.classList.remove('dragging'); document.querySelectorAll('.zone').forEach((z) => z.classList.remove('over')); });
+  document.querySelectorAll('.zone').forEach((zone) => {
+    zone.addEventListener('dragover', (e) => { e.preventDefault(); zone.classList.add('over'); });
+    zone.addEventListener('dragleave', () => zone.classList.remove('over'));
+    zone.addEventListener('drop', (e) => {
+      e.preventDefault(); zone.classList.remove('over');
+      const p = find(dragSlug); if (!p) return;
+      featured = featured.filter((x) => x !== p); others = others.filter((x) => x !== p);
+      const list = zone.dataset.zone === 'featured' ? featured : others;
+      const target = e.target.closest('.item');
+      let at = list.length;
+      if (target && target.dataset.slug !== p.slug) {
+        const r = target.getBoundingClientRect();
+        at = list.indexOf(find(target.dataset.slug)) + (e.clientX > r.left + r.width / 2 ? 1 : 0);
+      }
+      list.splice(at, 0, p);
+      changed(); render();
+    });
+  });
+
+  // Rename and buttons
+  document.addEventListener('input', (e) => {
+    const inp = e.target.closest('.item input'); if (!inp) return;
+    const p = find(inp.closest('.item').dataset.slug);
+    if (inp.dataset.f === 'cardTitle') { if (inp.value === p.title) delete p.cardTitle; else p.cardTitle = inp.value; }
+    else p.tool = inp.value;
+    changed();
+  });
+  document.addEventListener('click', async (e) => {
+    const b = e.target.closest('button[data-act]'); if (!b) return;
+    const p = find(b.closest('.item').dataset.slug);
+    if (b.dataset.act === 'move') {
+      if (featured.includes(p)) { featured = featured.filter((x) => x !== p); others.unshift(p); }
+      else { others = others.filter((x) => x !== p); featured.push(p); }
+      changed(); render();
+    } else openPicker(p);
+  });
+
+  // Picture picker: everything in the project's media folder (if the folder is open), else what the project lists.
+  async function openPicker(p) {
+    let files = p.media.map((m) => m.img || m.video).filter(Boolean);
+    let note = 'Showing the pictures this project uses.';
+    if (dir) {
+      try {
+        let d = await dir.getDirectoryHandle('assets');
+        d = await (await d.getDirectoryHandle('media')).getDirectoryHandle(p.slug);
+        const names = [];
+        for await (const [name, h] of d.entries()) if (h.kind === 'file' && /\.(jpe?g|png|webp|gif|mp4)$/i.test(name)) names.push(name);
+        const mp4 = new Set(names.filter((n) => /\.mp4$/i.test(n)).map((n) => n.replace(/\.mp4$/i, '')));
+        files = names.filter((n) => !(/\.jpe?g$/i.test(n) && mp4.has(n.replace(/\.jpe?g$/i, '')))).sort().map((n) => `assets/media/${p.slug}/${n}`);
+        note = `Everything in assets/media/${p.slug}/. To add a new picture, copy it into that folder and open this again.`;
+      } catch { note = `No media folder found for this project yet (assets/media/${p.slug}/).`; }
+    } else note += ' Open your site folder to see every file in the project\'s media folder, including new ones you add.';
+    const cur = coverOf(p);
+    $('#pick-title').textContent = `Picture for “${p.title}”`;
+    $('#pick-note').textContent = note;
+    $('#picks').innerHTML = files.map((f) => `<button type="button" class="pick${f === cur ? ' on' : ''}" data-src="${esc(f)}" title="${esc(f.split('/').pop())}">${visual(f)}</button>`).join('');
+    $('#picks').onclick = (e) => {
+      const b = e.target.closest('.pick'); if (!b) return;
+      p.cover = b.dataset.src; changed(); render(); $('#picker').close();
+    };
+    $('#picker').showModal();
+  }
+  $('#pick-cancel').onclick = () => $('#picker').close();
+
+  // Build the new data/site.js text, keeping the help comment at the top.
+  function buildFile(original) {
+    featured.forEach((p, i) => { p.featured = i + 1; });
+    others.forEach((p) => { delete p.featured; });
+    const order = [...featured, ...others];
+    const out = { ...S, projects: order };
+    const head = original.slice(0, original.indexOf('window.SITE'));
+    return head + 'window.SITE = ' + JSON.stringify(out, null, 2) + ';\n';
+  }
+
+  // Folder access (Chrome / Edge). Elsewhere, Save downloads a site.js to copy in.
+  $('#connect').onclick = async () => {
+    if (!window.showDirectoryPicker) { setStatus('Folder access needs Chrome or Edge. Save will download site.js instead.'); $('#save').disabled = false; return; }
+    try {
+      const d = await showDirectoryPicker({ id: 'rany-site', mode: 'readwrite' });
+      await (await d.getDirectoryHandle('data')).getFileHandle('site.js');
+      dir = d; setStatus(`Connected to “${d.name}”`, true); $('#connect').textContent = 'Folder connected';
+    } catch (err) {
+      if (err.name !== 'AbortError') setStatus('That folder has no data/site.js. Pick the “site” folder.');
+    }
+  };
+  $('#save').onclick = async () => {
+    try {
+      if (dir) {
+        const fh = await (await dir.getDirectoryHandle('data')).getFileHandle('site.js');
+        const text = buildFile(await (await fh.getFile()).text());
+        const w = await fh.createWritable(); await w.write(text); await w.close();
+        dirty = false; $('#save').disabled = true; setStatus('Saved. Refresh the site to see it.', true);
+      } else {
+        const original = await fetch('data/site.js').then((r) => r.text()).catch(() => '/* Site content — see editor.html */\n');
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([buildFile(original)], { type: 'text/javascript' }));
+        a.download = 'site.js'; a.click();
+        setStatus('Downloaded site.js. Replace data/site.js with it.', true);
+      }
+    } catch (err) { setStatus('Could not save: ' + err.message); }
+  };
+  addEventListener('beforeunload', (e) => { if (dirty) e.preventDefault(); });
+
+  render();
+}
+</script>
+</body>
+</html>
