@@ -58,7 +58,22 @@
     syncThemeBtn();
   }));
   syncThemeBtn();
-  document.querySelectorAll('[data-email]').forEach((a) => { a.href = 'mailto:' + S.email; });
+  // Contact buttons: open a new email AND copy the address, because many
+  // browsers have no email app set up and the mailto link silently does nothing.
+  let toast;
+  const note = (msg) => {
+    if (!toast) { toast = document.createElement('div'); toast.className = 'toast'; toast.setAttribute('role', 'status'); document.body.appendChild(toast); }
+    toast.textContent = msg; toast.classList.add('show');
+    clearTimeout(note.t); note.t = setTimeout(() => toast.classList.remove('show'), 3200);
+  };
+  document.querySelectorAll('[data-email]').forEach((a) => {
+    a.href = 'mailto:' + S.email;
+    a.addEventListener('click', () => {
+      const done = () => note('Email copied: ' + S.email);
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(S.email).then(done, () => note(S.email));
+      else note(S.email);
+    });
+  });
   const social = $('#social');
   if (social) social.innerHTML = S.social.map((s) => `<a href="${esc(s.url)}">${esc(s.label)}</a>`).join('');
   const year = $('#year');
