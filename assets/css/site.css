@@ -61,7 +61,7 @@ h1, h2, h3, p { margin: 0; }
 .site-header { position: sticky; top: 0; z-index: 50; background: var(--header-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
 .site-header .bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 32px; padding: 20px var(--pad); }
 .brand { font-size: 34px; font-weight: 800; letter-spacing: -.04em; line-height: .9; text-transform: uppercase; color: var(--ink-strong); }
-.nav { display: flex; flex-wrap: wrap; gap: 8px 32px; font-size: 17px; font-weight: 500; color: var(--soft); }
+.nav { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px; font-size: 17px; font-weight: 500; color: var(--soft); }
 .nav a[aria-current="page"] { color: var(--ink-strong); }
 @media (max-width: 600px) { .brand { font-size: 26px; } .nav { gap: 6px 20px; font-size: 15px; } }
 
@@ -186,9 +186,15 @@ h1, h2, h3, p { margin: 0; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
 
-/* Theme switch */
-.theme-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-2); background: transparent; color: var(--ink-strong); display: grid; place-items: center; cursor: pointer; padding: 0; }
-.theme-btn:hover { background: var(--hover); }
+/* Theme switch: a quiet icon at the end of the menu, after a thin divider */
+.theme-btn { position: relative; width: 44px; height: 44px; margin: -12px -12px -12px -4px; border: 0; border-radius: 50%; background: transparent; color: var(--soft); display: grid; place-items: center; cursor: pointer; padding: 0; transition: color .2s, background-color .2s; }
+.theme-btn::before { content: ""; position: absolute; left: -16px; top: 13px; bottom: 13px; width: 1px; background: var(--line-2); }
+.theme-btn:hover { color: var(--ink-strong); background: var(--hover); }
 .theme-btn .moon { display: none; }
 :root[data-theme="light"] .theme-btn .sun { display: none; }
 :root[data-theme="light"] .theme-btn .moon { display: block; }
+@media (max-width: 600px) {
+  .theme-btn { order: 2; margin: -10px -12px -10px auto; }
+  .theme-btn::before { display: none; }
+  .nav { order: 3; width: 100%; margin-left: 0; }
+}
