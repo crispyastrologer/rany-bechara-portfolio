@@ -46,6 +46,17 @@
   }
 
   // Shared bits on every page
+  // Dark / light theme switch (dark is the default; the choice is remembered)
+  const root = document.documentElement;
+  const syncThemeBtn = () => document.querySelectorAll('[data-theme-toggle]').forEach((b) =>
+    b.setAttribute('aria-label', root.dataset.theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'));
+  document.querySelectorAll('[data-theme-toggle]').forEach((b) => b.addEventListener('click', () => {
+    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+    root.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch (e) { /* private mode: just don't remember */ }
+    syncThemeBtn();
+  }));
+  syncThemeBtn();
   document.querySelectorAll('[data-email]').forEach((a) => { a.href = 'mailto:' + S.email; });
   const social = $('#social');
   if (social) social.innerHTML = S.social.map((s) => `<a href="${esc(s.url)}">${esc(s.label)}</a>`).join('');
