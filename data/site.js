@@ -173,11 +173,15 @@ window.SITE = {
   "courses": [
     {
       "img": "assets/media/courses/0.jpg",
-      "alt": "Minimal geometric scene course"
+      "alt": "Minimal geometric scene course",
+      "title": "Design a minimal geometric scene in Blender",
+      "url": "https://www.skillshare.com/en/classes/design-a-minimal-geometric-scene-in-blender/1193053529"
     },
     {
       "img": "assets/media/courses/1.jpg",
-      "alt": "Glowing sci-fi cube course"
+      "alt": "Glowing sci-fi cube course",
+      "title": "Animate a 3D futuristic cuboid in Blender",
+      "url": "https://www.skillshare.com/en/classes/animate-a-3d-futuristic-cuboid-in-blender/186826694"
     }
   ],
   "projects": [
