@@ -1,897 +1,110 @@
 <!DOCTYPE html>
-<html class="dark" lang="en">
+<html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <title>Experience &amp; CV — Rany Bechara</title>
-    <meta name="description" content="CV of Rany Bechara, Creature TD at Industrial Light &amp; Magic London: experience, film and TV credits, software and education.">
-    <meta property="og:site_name" content="Rany Bechara">
-    <meta property="og:title" content="Experience &amp; CV — Rany Bechara">
-    <meta property="og:description" content="CV of Rany Bechara, Creature TD at Industrial Light &amp; Magic London.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://www.rany.co/cv.html">
-    <meta property="og:image" content="https://www.rany.co/assets/img/og.jpg">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta name="twitter:card" content="summary_large_image">
-    <link rel="icon" href="favicon.ico" sizes="any">
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
-    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <script>
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    colors: {
-                        charcoal: "#0F1113",
-                        blueprint: "#1A1D21",
-                        surface: "#242830",
-                        muted: "#71717A",
-                        "muted-dark": "#A1A1AA"
-                    },
-                    fontFamily: {
-                        mono: ['JetBrains Mono', 'monospace']
-                    }
-                }
-            }
-        };
-    </script>
-    <style type="text/tailwindcss">
-        @layer base {
-            body {
-                @apply bg-charcoal text-white font-sans antialiased selection:bg-white selection:text-charcoal transition-colors duration-300;
-            }
-            .light body {
-                @apply bg-white text-slate-900;
-            }
-        }
-        
-        .font-display {
-            font-family: 'Inter', sans-serif;
-            font-weight: 800;
-            letter-spacing: -0.04em;
-            line-height: 0.9;
-        }
-        
-        .font-mono-tech {
-            font-family: 'JetBrains Mono', monospace;
-        }
-        
-        .vertical-text {
-            writing-mode: vertical-rl;
-            text-orientation: mixed;
-        }
-        
-        .blueprint-grid {
-            background-size: 40px 40px;
-            background-image: 
-                linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
-        }
-        
-        .light .blueprint-grid {
-            background-image: 
-                linear-gradient(to right, rgba(0,0,0,0.015) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(0,0,0,0.015) 1px, transparent 1px);
-        }
-        
-        .wireframe-overlay {
-            background: linear-gradient(45deg, transparent 48%, rgba(255,255,255,0.06) 49%, rgba(255,255,255,0.06) 51%, transparent 52%);
-            background-size: 20px 20px;
-        }
-        
-        .light .wireframe-overlay {
-            background: linear-gradient(45deg, transparent 48%, rgba(0,0,0,0.04) 49%, rgba(0,0,0,0.04) 51%, transparent 52%);
-        }
-        
-        @media (min-width: 1024px) {
-            .fixed-side-panel {
-                width: 40%;
-                position: fixed;
-                height: 100vh;
-                left: 0;
-                top: 0;
-            }
-            .scroll-content {
-                margin-left: 40%;
-                width: 60%;
-            }
-        }
-        
-        /* Theme Toggle */
-        .switch-input:checked + .switch-label {
-            @apply bg-white;
-        }
-        .switch-input:checked + .switch-label .switch-dot {
-            @apply translate-x-6 bg-charcoal;
-        }
-        .light .switch-label {
-            @apply bg-slate-300;
-        }
-        .light .switch-dot {
-            @apply bg-charcoal;
-        }
-        
-        /* Light Mode Panel */
-        .light .fixed-side-panel {
-            background-color: #F5F5F7;
-            border-right-color: rgba(0,0,0,0.08);
-        }
-        
-        .light .side-panel-text {
-            color: #0F1113;
-        }
-        
-        .light svg {
-            stroke: #0F1113 !important;
-        }
-        
-        .blueprint-dinosaur {
-            color: inherit;
-        }
-        
-        .light .side-panel-muted {
-            color: #71717A;
-        }
-        
-        .light .side-panel-border {
-            border-color: rgba(0,0,0,0.08);
-        }
-        
-        /* Light Mode Borders */
-        .light .border-white\/5 {
-            border-color: rgba(0,0,0,0.06);
-        }
-        
-        .light .border-white\/10 {
-            border-color: rgba(0,0,0,0.1);
-        }
-        
-        .light .border-white\/20 {
-            border-color: rgba(0,0,0,0.15);
-        }
-        
-        .light .text-white\/20 {
-            color: rgba(0,0,0,0.2);
-        }
-        
-        .light .text-white\/25 {
-            color: rgba(0,0,0,0.25);
-        }
-        
-        .light .text-white\/30 {
-            color: rgba(0,0,0,0.3);
-        }
-        
-        .light .text-white\/40 {
-            color: rgba(0,0,0,0.4);
-        }
-        
-        .light .text-white\/50 {
-            color: rgba(0,0,0,0.5);
-        }
-        
-        .light .text-white\/60 {
-            color: rgba(0,0,0,0.6);
-        }
-        
-        .light .text-white\/70 {
-            color: rgba(0,0,0,0.7);
-        }
-        
-        .light .text-white\/80 {
-            color: rgba(0,0,0,0.8);
-        }
-        
-        .light .bg-white\/5 {
-            background-color: rgba(0,0,0,0.03);
-        }
-        
-        .light .bg-white\/10 {
-            background-color: rgba(0,0,0,0.05);
-        }
-        
-        /* Inline Video Animation */
-        .video-panel-inline {
-            max-width: 0;
-            max-height: 0;
-            opacity: 0;
-            overflow: hidden;
-            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-            margin-left: 0;
-            margin-top: 0;
-            width: 100%;
-        }
-        
-        .video-panel-inline.open {
-            max-width: 1000px;
-            max-height: 800px;
-            opacity: 1;
-            margin-left: 1.5rem;
-        }
-
-        /* Mobile: Nav at top */
-        @media (max-width: 1024px) {
-            .sticky-nav {
-                position: fixed;
-                top: 0;
-                left: 0;
-                right: 0;
-                z-index: 999;
-            }
-            
-            .scroll-content {
-                padding-top: 60px;
-            }
-        }
-        
-        /* Light Mode Grid Elements */
-        .light .grid-elements .grid-border {
-            border-color: rgba(0,0,0,0.04);
-        }
-        .light .grid-elements .grid-line {
-            background-color: rgba(0,0,0,0.06);
-        }
-        .light .grid-elements .dot {
-            background-color: rgba(0,0,0,0.15);
-        }
-        .light .grid-elements .grid-tooltip {
-            background-color: rgba(255,255,255,0.95);
-            border-color: rgba(0,0,0,0.08);
-            color: #0F1113;
-        }
-        .light .grid-elements .grid-coord {
-            color: rgba(0,0,0,0.2);
-        }
-        
-        /* Light Mode Wireframe Background */
-        .light .wireframe-bg {
-            opacity: 0.05;
-        }
-        .light .wireframe-bg img {
-            filter: grayscale(100%) brightness(60%);
-        }
-        .light .wireframe-bg .bg-charcoal\/40 {
-            background-color: rgba(0,0,0,0.05);
-        }
-        
-        /* Sticky Navigation */
-        .sticky-nav {
-            position: sticky;
-            top: 0;
-            z-index: 40;
-            background-color: #0F1113;
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(255,255,255,0.06);
-        }
-        
-        .light .sticky-nav {
-            background-color: rgba(255,255,255,0.95);
-            border-bottom-color: rgba(0,0,0,0.1);
-        }
-        
-        .light .scroll-content {
-            background-color: #ffffff;
-        }
-        
-        /* Software Cards */
-        .software-card {
-            @apply p-6 border border-white/5 rounded-lg transition-all duration-200 cursor-pointer;
-            background: transparent;
-        }
-        
-        .software-card:hover {
-            background: rgba(255,255,255,0.05);
-            border-color: rgba(255,255,255,0.15);
-        }
-        
-        .light .software-card:hover {
-            background: rgba(0,0,0,0.03);
-            border-color: rgba(0,0,0,0.12);
-        }
-        
-        .light .software-card svg {
-            color: #0F1113;
-        }
-        
-        /* Section Divider */
-        .section-divider {
-            height: 1px;
-            background: linear-gradient(to right, transparent, rgba(255,255,255,0.1), transparent);
-        }
-        
-        .light .section-divider {
-            background: linear-gradient(to right, transparent, rgba(0,0,0,0.08), transparent);
-        }
-        
-        /* Contact Links */
-        .contact-link {
-            @apply flex items-center gap-4 transition-colors duration-200;
-            color: #71717A;
-        }
-        
-        .contact-link:hover {
-            color: #ffffff;
-        }
-        
-        .light .contact-link {
-            color: #64748B;
-        }
-        
-        .light .contact-link:hover {
-            color: #0F1113;
-        }
-        
-        /* Print Styles */
-        @media print {
-            body, .bg-charcoal, .light body { 
-                background: white !important; 
-                color: #555555 !important;
-            }
-            * {
-                -webkit-print-color-adjust: exact !important;
-                print-color-adjust: exact !important;
-            }
-            
-            /* Cal.com Print Typography & Color overrides */
-            .text-white, .side-panel-text, .text-white\/70, .text-white\/80 { color: #242424 !important; }
-            .text-white\/20, .text-white\/30, .text-white\/40, .text-white\/50, .text-white\/60, .text-slate-400, .text-slate-500, .side-panel-muted { color: #898989 !important; opacity: 1 !important; }
-            .bg-blueprint { background: transparent !important; }
-            .border-white\/5, .border-white\/10, .border-white\/20, .side-panel-border { border-color: #eaeaea !important; }
-            
-            html { font-size: 11px !important; }
-            
-            /* Display Hierarchy */
-            h1 { font-size: 32pt !important; line-height: 1 !important; color: #242424 !important; font-weight: 800 !important; letter-spacing: -0.04em !important; margin-bottom: 0.5rem !important; }
-            h2 { font-size: 10pt !important; color: #898989 !important; letter-spacing: 0.1em !important; margin-bottom: 1rem !important; text-transform: uppercase !important; border: none !important; }
-            h3 { font-size: 12pt !important; color: #242424 !important; font-weight: 700 !important; letter-spacing: -0.02em !important; margin-bottom: 0.25rem !important; }
-            
-            /* Body Text */
-            p, li, a { font-size: 9pt !important; line-height: 1.5 !important; font-weight: 400 !important; color: #555555 !important; }
-            .side-panel-muted { font-weight: 500 !important; outline: none !important; }
-            .text-sm.font-medium.text-slate-500 { color: #898989 !important; font-size: 9pt !important; font-weight: 400 !important; }
-            .print-contact-block { font-size: 9pt !important; line-height: 1.6 !important; color: #898989 !important; letter-spacing: 0 !important; margin-top: 2rem !important; }
-            
-            /* Print Layout (Cal.com Proportions) */
-            .flex-col.lg\:flex-row {
-                display: block !important;
-            }
-            .flex-col.lg\:flex-row::after {
-                content: "";
-                display: table;
-                clear: both;
-            }
-            .fixed-side-panel {
-                position: static !important;
-                float: left !important;
-                width: 30% !important;
-                height: auto !important;
-                padding: 0 !important;
-                border: none !important;
-            }
-            .scroll-content {
-                position: static !important;
-                float: right !important;
-                margin: 0 !important;
-                width: 70% !important;
-                padding: 0 0 0 2rem !important;
-            }
-            
-            /* Elegant Whitespace (Not Crammed) */
-            .min-h-screen { min-height: 0 !important; }
-            .space-y-20 > * + * { margin-top: 2rem !important; }
-            .space-y-14 > * + * { margin-top: 1.5rem !important; }
-            .space-y-10 > * + * { margin-top: 1rem !important; }
-            .space-y-5 > * + * { margin-top: 0.75rem !important; }
-            .space-y-4 > * + * { margin-top: 0.5rem !important; }
-            .gap-8 { gap: 1.5rem !important; }
-            .gap-6 { gap: 1rem !important; }
-            .gap-4 { gap: 0.75rem !important; }
-            .p-10, .lg\:p-14, .p-8 { padding: 0 !important; }
-            .mb-10 { margin-bottom: 1.5rem !important; }
-            .mb-5 { margin-bottom: 0.75rem !important; }
-            .mb-4, .mb-3 { margin-bottom: 0.5rem !important; }
-            .mt-8, .mt-4 { margin-top: 1rem !important; }
-            
-            /* Cal.com Elevated Cards */
-            .software-card { 
-                padding: 0.75rem !important; 
-                border-radius: 8px !important;
-                border: none !important;
-                display: flex !important; 
-                flex-direction: column !important; 
-                align-items: flex-start !important; 
-                gap: 0.25rem !important;
-                box-shadow: rgba(34, 42, 53, 0.08) 0px 0px 0px 1px, rgba(34, 42, 53, 0.05) 0px 4px 8px 0px !important;
-            }
-            .software-card .w-8.h-8 { width: 16px !important; height: 16px !important; margin-bottom: 0.25rem !important; }
-            .software-card h4 { font-size: 9.5pt !important; color: #242424 !important; font-weight: 600 !important; margin: 0 !important; }
-            .software-card span { font-size: 8pt !important; color: #898989 !important; letter-spacing: 0 !important; display: block !important; text-transform: none !important; font-family: 'Inter', sans-serif !important; }
-            .grid-cols-2, .md\:grid-cols-3 { grid-template-columns: repeat(3, 1fr) !important; gap: 1.25rem !important; }
-            
-            /* Print Formatting Rules */
-            @page { margin: 1.25cm; }
-            section { margin-bottom: 1.5rem !important; page-break-inside: auto !important; }
-            article, .software-card { page-break-inside: avoid !important; }
-            h1, h2, h3, h4, h5, h6 { page-break-after: avoid; }
-            
-            /* Hide Interactive or Web-only Elements */
-            .wireframe-bg, .grid-elements, .sticky-nav, footer, .section-divider,
-            #videoPanel, .print-hidden, #contact {
-                display: none !important;
-            }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Experience &amp; CV — Rany Bechara</title>
+  <meta name="description" content="CV of Rany Bechara, Creature Technical Director at Industrial Light &amp; Magic London: experience, credits, software, education and a one-page PDF.">
+  <meta property="og:site_name" content="Rany Bechara">
+  <meta property="og:title" content="Experience &amp; CV — Rany Bechara">
+  <meta property="og:description" content="CV of Rany Bechara, Creature Technical Director at Industrial Light &amp; Magic London: experience, credits, software, education and a one-page PDF.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.rany.co/cv.html">
+  <meta property="og:image" content="https://www.rany.co/assets/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
-<body class="dark">
-    
-    <div class="flex flex-col lg:flex-row min-h-screen">
-        
-        <!-- LEFT PANEL (Fixed) -->
-        <aside class="fixed-side-panel bg-blueprint border-r border-white/10 z-50 overflow-hidden transition-colors duration-300 side-panel-border">
-            
-            <!-- Wireframe Background -->
-            <div class="absolute inset-0 z-0 opacity-20 pointer-events-none wireframe-bg">
-                <div class="absolute inset-0 blueprint-grid"></div>
-                <div class="absolute inset-0 wireframe-overlay"></div>
-                <img alt="Wireframe Preview" class="w-full h-full object-cover grayscale brightness-50" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvzkm1g0VCzZEMwLFNodWmZc_h7HZtBfKwptXLf13oajn6UxqH9_W9UHdTDbREnwwvDot54Kq3EouoH4mLQWv0EBrLxBV4nRS7fMaQEZnzhEnGe40K8MxOHuxfmfJWyp72XL682PfxpR0P5ypL5iOf-j-b1eCnW5u8yqHIsE18MKheK92yz--Z3F6tbjT3w0ABUntTan6EuP9vdcAbuPCi8LE3DEgkdmxGqBD0sNx0oix23CqxfL2ApsquBCkL_hUfm1YEIMjTQyHa"/>
-                <div class="absolute inset-0 bg-charcoal/40"></div>
-            </div>
-            
-            <div class="relative z-10 h-full flex flex-col p-10 lg:p-14 justify-between">
-                
-                <!-- Top -->
-                <div>
-                    <div class="flex items-center gap-3 mb-10 opacity-60 side-panel-muted">
-                        <span class="w-6 h-[1px] bg-current side-panel-border"></span>
-                        <span class="text-[12px] uppercase tracking-[0.25em] font-mono-tech font-medium side-panel-text">VFX</span>
-                    </div>
-                    
-                    <h1 class="font-display text-5xl lg:text-7xl uppercase mb-5 side-panel-text">
-                        Rany<br>Bechara
-                    </h1>
-                    
-                    <p class="text-sm uppercase tracking-[0.15em] max-w-xs font-light side-panel-muted leading-relaxed">
-                        Creature Simulation Artist <span class="opacity-30 px-2">/</span> ILM London
-                    </p>
-                    
-                    <!-- Print Contact Detail -->
-                    <div class="hidden print-contact-block mt-4 text-[9pt] font-mono-tech leading-relaxed text-[#333]">
-                        rany.bechara@gmail.com<br>
-                        +44 7960505341<br>
-                        London, UK<br>
-                        www.rany.co
-                    </div>
-                </div>
-                
-                <!-- Watch Reel Button & Video Panel -->
-                <div class="flex items-center w-full mt-8 print-hidden">
-                    <!-- Button -->
-                    <div class="group flex items-center gap-5 cursor-pointer shrink-0" onclick="toggleVideoPanel()">
-                        <div class="vertical-text uppercase tracking-[0.35em] text-[12px] font-mono-tech font-medium py-4 border-l-2 border-white/20 group-hover:border-white/40 transition-colors side-panel-muted">
-                            Watch Reel 2025
-                        </div>
-                        <div class="w-11 h-11 rounded-full border border-white/20 flex items-center justify-center group-hover:bg-white group-hover:text-charcoal transition-all side-panel-text side-panel-border">
-                            <span class="material-symbols-outlined !text-lg">play_arrow</span>
-                        </div>
-                    </div>
-                    
-                    <!-- Video Panel Inline -->
-                    <div id="videoPanel" class="video-panel-inline flex-1 relative z-20">
-                        <div class="w-full aspect-video rounded-lg overflow-hidden shadow-2xl relative bg-black side-panel-border border border-white/10">
-                            <!-- Close Button -->
-                            <button onclick="toggleVideoPanel()" class="absolute top-2 right-2 z-30 w-8 h-8 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center hover:bg-white hover:text-charcoal transition-all shadow-lg">
-                                <span class="material-symbols-outlined !text-sm text-charcoal">close</span>
-                            </button>
-                            <iframe 
-                                src="https://player.vimeo.com/video/868736096?autoplay=1&muted=1&title=0&byline=0&portrait=0"
-                                class="w-full h-full"
-                                frameborder="0"
-                                allow="autoplay; fullscreen; picture-in-picture"
-                                allowfullscreen>
-                            </iframe>
-                        </div>
-                    </div>
-                </div>
+<body class="cv-page">
+  <a class="skip" href="#main">Skip to content</a>
 
-                <!-- Grid Elements with Dots -->
-                <div class="relative w-40 h-40 hidden lg:block mt-4 grid-elements">
-                    <div class="absolute inset-0 border border-white/5 blueprint-grid grid-border"></div>
-                    <div class="absolute top-[25%] left-0 w-full h-[1px] bg-white/10 grid-line"></div>
-                    <div class="absolute top-[75%] left-0 w-full h-[1px] bg-white/10 grid-line"></div>
-                    <div class="absolute left-[25%] top-0 h-full w-[1px] bg-white/10 grid-line"></div>
-                    <div class="absolute left-[75%] top-0 h-full w-[1px] bg-white/10 grid-line"></div>
-                    <div class="absolute top-[25%] left-[75%] group">
-                        <div class="w-2 h-2 bg-white dot"></div>
-                        <div class="absolute left-4 top-0 -translate-y-1/2 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">
-                            <span class="text-[12px] bg-charcoal px-2 py-1 border border-white/20 grid-tooltip">@ranybechara</span>
-                        </div>
-                    </div>
-                    <div class="absolute top-[75%] left-[25%] group">
-                        <div class="w-2 h-2 bg-white dot"></div>
-                        <div class="absolute left-4 top-0 -translate-y-1/2 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">
-                            <span class="text-[12px] bg-charcoal px-2 py-1 border border-white/20 grid-tooltip">ranybechara.com</span>
-                        </div>
-                    </div>
-                    <div class="absolute bottom-2 right-2">
-                        <span class="text-[8px] text-white/30 font-mono italic grid-coord">SYS: 51.5074° N</span>
-                    </div>
-                </div>
-                
-            </div>
-        </aside>
-
-        <!-- RIGHT CONTENT (Scrollable) -->
-        <main class="scroll-content p-8 lg:p-14 space-y-20 min-h-screen">
-            
-            <!-- Navigation -->
-            <nav class="sticky-nav flex flex-wrap items-center justify-between gap-4 lg:gap-10 text-[13px] font-mono-tech font-medium uppercase tracking-[0.15em] border-b border-white/5 pb-4 lg:pb-5 px-4 lg:px-0">
-                <!-- Theme Toggle -->
-                <div class="flex items-center gap-2">
-                    <span class="text-[12px] text-white/30 uppercase tracking-wider hidden lg:inline">Theme</span>
-                    <label class="relative inline-flex items-center cursor-pointer">
-                        <input class="sr-only peer switch-input" type="checkbox" id="themeSwitch" onchange="document.documentElement.classList.toggle('dark'); document.documentElement.classList.toggle('light')">
-                        <div class="w-11 h-5.5 bg-white/10 rounded-full transition-all duration-300 switch-label p-0.5">
-                            <div class="w-5 h-5 bg-white rounded-full transition-all duration-300 switch-dot"></div>
-                        </div>
-                    </label>
-                </div>
-                <!-- Nav Links -->
-                <div class="flex flex-wrap items-center gap-3 lg:gap-10">
-                    <a href="#about" class="text-slate-400 hover:text-white transition-colors">About</a>
-                    <a href="#experience" class="text-slate-400 hover:text-white transition-colors">Experience</a>
-                    <a href="#skills" class="text-slate-400 hover:text-white transition-colors">Software</a>
-                    <a href="#education" class="text-slate-400 hover:text-white transition-colors">Education</a>
-                    <a href="#contact" class="text-slate-400 hover:text-white transition-colors">Contact</a>
-                    
-                    <!-- Print Button -->
-                    <button onclick="window.print()" class="text-[11px] font-mono-tech uppercase tracking-widest text-charcoal bg-white hover:bg-slate-200 px-4 py-2 rounded-sm transition-colors flex items-center justify-center gap-2 lg:ml-4 shadow-lg shadow-white/10 hover:shadow-white/20">
-                        <span class="material-symbols-outlined !text-sm leading-none">print</span> Print CV
-                    </button>
-                </div>
-            </nav>
-
-            <!-- 00. About Section -->
-            <section id="about" class="max-w-2xl">
-                <header class="mb-10">
-                    <h2 class="text-[12px] font-mono-tech font-semibold tracking-[0.3em] uppercase text-white/50 mb-3 flex items-center gap-4">
-                        <span class="w-8 h-[1px] bg-white/20"></span> About
-                    </h2>
-                </header>
-                <div class="space-y-5 text-base leading-relaxed font-light text-slate-400">
-                    <p>I'm a 3D generalist with over a decade of experience in computer graphics, spanning film, motion graphics, and digital media. My passion for digital content creation drives me to embrace cutting-edge tools and technology.</p>
-                    <p>I've contributed to diverse projects in the Middle East and the UK, including film, ads, music videos, holograms, VR applications, and research. My blend of artistic creativity and technical expertise brings innovation and adaptability to tech-driven environments.</p>
-                </div>
-            </section>
-
-            <!-- Divider -->
-            <div class="section-divider"></div>
-
-            <!-- 01. Experience Section -->
-            <section id="experience" class="max-w-2xl">
-                <header class="mb-10">
-                    <h2 class="text-[12px] font-mono-tech font-semibold tracking-[0.3em] uppercase text-white/50 mb-3 flex items-center gap-4">
-                        <span class="w-8 h-[1px] bg-white/20"></span> Work Experience
-                    </h2>
-                </header>
-                
-                <div class="space-y-14">
-                    
-                    <!-- ILM -->
-                    <article class="grid grid-cols-1 md:grid-cols-12 gap-6">
-                        <div class="md:col-span-3">
-                            <span class="text-[12px] font-mono-tech text-white/60 uppercase tracking-wider">2024 — Present</span>
-                        </div>
-                        <div class="md:col-span-9">
-                            <h3 class="font-display text-2xl lg:text-3xl uppercase mb-1">Creature Technical Director</h3>
-                            <p class="text-sm font-medium text-slate-500 mb-4">Industrial Light & Magic, London</p>
-                            <div class="space-y-2 text-sm leading-relaxed text-slate-400">
-                                <p>Using Houdini and proprietary tools, create high quality simulations of muscles, skin, fur, and cloth.</p>
-                                <p>Collaborate with rigging, animation, and lighting teams to ensure seamless integration.</p>
-                                <p>Develop and share tools to streamline workflows and improve efficiency.</p>
-                            </div>
-                        </div>
-                    </article>
-                    
-                    <!-- MPC -->
-                    <article class="grid grid-cols-1 md:grid-cols-12 gap-6">
-                        <div class="md:col-span-3">
-                            <span class="text-[12px] font-mono-tech text-white/40 uppercase tracking-wider">2021 — 2023</span>
-                        </div>
-                        <div class="md:col-span-9">
-                            <h3 class="font-display text-2xl lg:text-3xl uppercase mb-1 text-white/80">Tech Anim Key Artist</h3>
-                            <p class="text-sm font-medium text-slate-500 mb-4">Moving Picture Company (MPC)</p>
-                            <div class="space-y-2 text-sm leading-relaxed text-slate-500">
-                                <p>Part of multiple projects working on creature simulations for fur, feathers, skin and fat.</p>
-                                <p>Projects include <strong class="text-white/70 font-medium">Prehistoric Planet</strong>, <strong class="text-white/70 font-medium">Sonic</strong>, <strong class="text-white/70 font-medium">Percy Jackson</strong>, <strong class="text-white/70 font-medium">Halo</strong>, and <strong class="text-white/70 font-medium">Disenchanted</strong>.</p>
-                            </div>
-                        </div>
-                    </article>
-                    
-                    <!-- University of Dundee -->
-                    <article class="grid grid-cols-1 md:grid-cols-12 gap-6">
-                        <div class="md:col-span-3">
-                            <span class="text-[12px] font-mono-tech text-white/30 uppercase tracking-wider">2020 — 2021</span>
-                        </div>
-                        <div class="md:col-span-9">
-                            <h3 class="font-display text-2xl lg:text-3xl uppercase mb-1 text-white/60">Research Assistant</h3>
-                            <p class="text-sm font-medium text-slate-500/60 mb-4">University of Dundee</p>
-                            <div class="space-y-2 text-sm leading-relaxed text-slate-500/70">
-                                <p>Used state-of-the-art hardware to scan and reconstruct human faces.</p>
-                                <p>Recreate textures, hair systems and eye rigs using Blender.</p>
-                                <p>Scanned and modelled facial adornments such as jewellery and spectacles.</p>
-                            </div>
-                        </div>
-                    </article>
-                    
-                    <!-- Wellspring Learning Community -->
-                    <article class="grid grid-cols-1 md:grid-cols-12 gap-6">
-                        <div class="md:col-span-3">
-                            <span class="text-[12px] font-mono-tech text-white/25 uppercase tracking-wider">2019 — 2020</span>
-                        </div>
-                        <div class="md:col-span-9">
-                            <h3 class="font-display text-2xl lg:text-3xl uppercase mb-1 text-white/50">Digital Design Teacher</h3>
-                            <p class="text-sm font-medium text-slate-500/50 mb-4">Wellspring Learning Community</p>
-                            <div class="space-y-2 text-sm leading-relaxed text-slate-500/70">
-                                <p>Created curriculum using the MYP program, including coding skills, Blender 3D and AR animations.</p>
-                            </div>
-                        </div>
-                    </article>
-                    
-                    <!-- Cre8mania -->
-                    <article class="grid grid-cols-1 md:grid-cols-12 gap-6">
-                        <div class="md:col-span-3">
-                            <span class="text-[12px] font-mono-tech text-white/20 uppercase tracking-wider">2015 — 2017</span>
-                        </div>
-                        <div class="md:col-span-9">
-                            <h3 class="font-display text-2xl lg:text-3xl uppercase mb-1 text-white/50">Digital Designer / Team Leader</h3>
-                            <p class="text-sm font-medium text-slate-500/50 mb-4">Cre8mania</p>
-                            <div class="space-y-2 text-sm leading-relaxed text-slate-500/70">
-                                <p>Team leader and lead in developing the organisation's 3D department.</p>
-                                <p>Content creation in hologram animation, virtual reality, mobile gaming and 3D visualisation.</p>
-                            </div>
-                        </div>
-                    </article>
-                    
-                    <!-- Earlier Roles -->
-                    <article class="grid grid-cols-1 md:grid-cols-12 gap-6">
-                        <div class="md:col-span-3">
-                            <span class="text-[12px] font-mono-tech text-white/15 uppercase tracking-wider">2010 — 2015</span>
-                        </div>
-                        <div class="md:col-span-9 space-y-4">
-                            <div class="flex gap-4 items-baseline">
-                                <span class="text-[12px] font-mono-tech text-white/20 uppercase w-32">Spatial Thinking</span>
-                                <span class="text-xs text-slate-500/50">3D Generalist</span>
-                            </div>
-                            <div class="flex gap-4 items-baseline">
-                                <span class="text-[12px] font-mono-tech text-white/20 uppercase w-32">Feer Mcqueen</span>
-                                <span class="text-xs text-slate-500/50">Digital Artist</span>
-                            </div>
-                            <div class="flex gap-4 items-baseline">
-                                <span class="text-[12px] font-mono-tech text-white/20 uppercase w-32">W&P Productions</span>
-                                <span class="text-xs text-slate-500/50">Compositor</span>
-                            </div>
-                            <div class="flex gap-4 items-baseline">
-                                <span class="text-[12px] font-mono-tech text-white/20 uppercase w-32">Global Aim</span>
-                                <span class="text-xs text-slate-500/50">Animator</span>
-                            </div>
-                        </div>
-                    </article>
-                    
-                </div>
-            </section>
-
-            <!-- Divider -->
-            <div class="section-divider"></div>
-
-            <!-- 02. Software Section -->
-            <section id="skills" class="max-w-2xl">
-                <header class="mb-10">
-                    <h2 class="text-[12px] font-mono-tech font-semibold tracking-[0.3em] uppercase text-white/50 mb-3 flex items-center gap-4">
-                        <span class="w-8 h-[1px] bg-white/20"></span> Software & Tools
-                    </h2>
-                </header>
-                
-                <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
-                    <!-- Houdini -->
-                    <div class="software-card">
-                        <div class="w-8 h-8 mb-4">
-                            <svg viewBox="0 0 24 24" class="w-full h-full opacity-60" fill="currentColor">
-                                <path d="M0 19.635V24h3.824A8.662 8.662 0 0 1 0 19.635zm16.042-4.555c0-4.037-3.253-7.92-8.111-8.089C4.483 6.873 1.801 8.136 0 10.005v4.209c1.224-3.549 4.595-5.158 7.419-5.128 3.531.041 6.251 2.703 6.275 5.72 0 2.878-1.183 4.992-4.436 5.516-1.774.296-4.548-.754-4.436-3.434.065-1.381 1.138-2.162 2.366-2.106-1.207 1.618.39 2.801 1.52 2.561a2.51 2.51 0 0 0 1.966-2.502c0-1.017-.958-2.662-3.333-2.6-2.936.068-4.785 2.183-4.85 4.797-.071 3.28 3.007 5.457 6.174 5.483 4.633.059 7.395-2.984 7.377-7.441zM0 0v6.906a12.855 12.855 0 0 1 7.931-2.609c6.801 0 11.134 4.762 11.131 10.765 0 4.17-1.946 7.308-4.995 8.938H24V0H0z"/>
-                            </svg>
-                        </div>
-                        <h4 class="text-sm font-medium mb-1">Houdini</h4>
-                        <span class="text-[12px] font-mono-tech text-white/40 uppercase tracking-wider">Procedural Simulations</span>
-                    </div>
-                    
-                    <!-- Blender -->
-                    <div class="software-card">
-                        <div class="w-8 h-8 mb-4">
-                            <svg viewBox="0 0 24 24" class="w-full h-full opacity-60" fill="currentColor">
-                                <path d="M12.51 13.214c.046-.8.438-1.506 1.03-2.006a3.424 3.424 0 0 1 2.212-.79c.85 0 1.631.3 2.211.79.592.5.983 1.206 1.028 2.005.045.823-.285 1.586-.865 2.153a3.389 3.389 0 0 1-2.374.938 3.393 3.393 0 0 1-2.376-.938c-.58-.567-.91-1.33-.865-2.152M7.35 14.831c.006.314.106.922.256 1.398a7.372 7.372 0 0 0 1.593 2.757 8.227 8.227 0 0 0 2.787 2.001 8.947 8.947 0 0 0 3.66.76 8.964 8.964 0 0 0 3.657-.772 8.285 8.285 0 0 0 2.785-2.01 7.428 7.428 0 0 0 1.592-2.762 6.964 6.964 0 0 0 .25-3.074 7.123 7.123 0 0 0-1.016-2.779 7.764 7.764 0 0 0-1.852-2.043h.002L13.566 2.55l-.02-.015c-.492-.378-1.319-.376-1.86.002-.547.382-.609 1.015-.123 1.415l-.001.001 3.126 2.543-9.53.01h-.013c-.788.001-1.545.518-1.695 1.172-.154.665.38 1.217 1.2 1.22V8.9l4.83-.01-8.62 6.617-.034.025c-.813.622-1.075 1.658-.563 2.313.52.667 1.625.668 2.447.004L7.414 14s-.069.52-.063.831zm12.09 1.741c-.97.988-2.326 1.548-3.795 1.55-1.47.004-2.827-.552-3.797-1.538a4.51 4.51 0 0 1-1.036-1.622 4.282 4.282 0 0 1 .282-3.519 4.702 4.702 0 0 1 1.153-1.371c.942-.768 2.141-1.183 3.396-1.185 1.256-.002 2.455.41 3.398 1.175.48.391.87.854 1.152 1.367a4.28 4.28 0 0 1 .522 1.706 4.236 4.236 0 0 1-.239 1.811 4.54 4.54 0 0 1-1.035 1.626"/>
-                            </svg>
-                        </div>
-                        <h4 class="text-sm font-medium mb-1">Blender</h4>
-                        <span class="text-[12px] font-mono-tech text-white/40 uppercase tracking-wider">3D Modeling & Animation</span>
-                    </div>
-                    
-                    <!-- Nuke -->
-                    <div class="software-card">
-                        <div class="w-8 h-8 mb-4">
-                            <svg viewBox="0 0 24 24" class="w-full h-full opacity-60" fill="currentColor">
-                                <path d="M12.293.004c6.625.162 11.865 5.664 11.703 12.29-.162 6.625-5.664 11.865-12.29 11.703C5.081 23.835-.159 18.333.003 11.707l.001-.025C.18 5.066 5.678-.158 12.293.004zm0 1.238c-5.941-.164-10.89 4.52-11.054 10.461s4.52 10.89 10.461 11.054c5.941.164 10.89-4.52 11.054-10.461l.001-.025c.15-5.932-4.53-10.866-10.462-11.029zm5.842 8.302h2.4c.976 0 .682-.873.682-.873a9.587 9.587 0 0 0-2.111-3.431l-.005.011a10.052 10.052 0 0 0-3.355-2.329.612.612 0 0 0-.894.622c-.044.802-.142 2.395-.142 2.395s.016.769-.627.769c-.813.011-1.489-.044-1.489-.044a2.314 2.314 0 0 1-1.255-.545L8.868 3.511a1.09 1.09 0 0 0-1.407-.196 9.758 9.758 0 0 0-4.713 5.384c-.256.714.333.806.731.806h6a2.086 2.086 0 0 1 1.68.627c.785.824 1.331 1.369 1.331 1.369s.48.54 1.26 1.358c.431.459.632 1.089.545 1.713 0 0-.295 5.744-.295 6-.027.398.038.993.769.775a9.756 9.756 0 0 0 5.618-4.424 1.091 1.091 0 0 0-.12-1.418l-2.471-2.607a2.303 2.303 0 0 1-.496-1.282s-.022-.682.033-1.489c.044-.643.802-.583.802-.583zm-2.362 1.374c-.475.469-1.484.229-2.22-.545-.736-.775-.924-1.801-.45-2.254.475-.453 1.502-.239 2.239.536.737.774.906 1.794.431 2.263z"/>
-                            </svg>
-                        </div>
-                        <h4 class="text-sm font-medium mb-1">Nuke</h4>
-                        <span class="text-[12px] font-mono-tech text-white/40 uppercase tracking-wider">Compositing</span>
-                    </div>
-                    
-                    <!-- Katana -->
-                    <div class="software-card">
-                        <div class="w-8 h-8 mb-4">
-                            <svg viewBox="0 0 24 24" class="w-full h-full opacity-60" fill="currentColor">
-                                <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm.016 22.762H12c-5.95-.009-10.765-4.84-10.756-10.789.009-5.95 4.839-10.766 10.789-10.757 5.943.009 10.756 4.829 10.756 10.773 0 5.95-4.823 10.773-10.773 10.773zm9.475-10.857a5.562 5.562 0 0 1-9.142 3.214 6.331 6.331 0 0 0 3.251-2.062l.104.169c.339.584.568 1.226.676 1.893a6.281 6.281 0 0 0-.349-2.656 6.328 6.328 0 0 0-8.94-8.63 5.563 5.563 0 0 1 7.418 6.256 6.334 6.334 0 0 0-3.425-1.762l.093-.175a5.53 5.53 0 0 1 1.304-1.533 6.31 6.31 0 0 0-2.122 1.636 6.327 6.327 0 0 0-3.016 12.044 5.564 5.564 0 0 1 1.713-9.562 6.33 6.33 0 0 0 .185 3.818h-.186a5.535 5.535 0 0 1-1.98-.36 6.295 6.295 0 0 0 2.471 1.025 6.328 6.328 0 0 0 8.513 2.758 6.319 6.319 0 0 0 3.432-6.073zm-11.018-1.443a5.582 5.582 0 0 1 3.6.998 5.584 5.584 0 0 1-2.667 2.618 5.57 5.57 0 0 1-.933-3.616z"/>
-                            </svg>
-                        </div>
-                        <h4 class="text-sm font-medium mb-1">Katana</h4>
-                        <span class="text-[12px] font-mono-tech text-white/40 uppercase tracking-wider">Look Development</span>
-                    </div>
-                    
-                    <!-- DaVinci Resolve -->
-                    <div class="software-card">
-                        <div class="w-8 h-8 mb-4">
-                            <svg viewBox="0 0 24 24" class="w-full h-full opacity-60" fill="currentColor">
-                                <path d="M17.621 0 5.977.004c-1.37 0-2.756.345-3.762 1.11a4.925 4.925 0 0 0-1.61 2.003C.233 3.93 0 5.02 0 5.951l.012 12.2c.002 1.604.479 3.057 1.461 4.112.984 1.056 2.462 1.683 4.331 1.691L16.856 24c1.26.005 3.095-.036 4.303-.714 1.075-.605 2.025-1.556 2.497-2.984.278-.84.345-2.084.344-3.147l-.021-11.13c-.002-.888-.15-2.023-.547-2.934-.425-.976-1.181-1.815-2.322-2.425C20.353.26 19.123 0 17.622 0zm0 .93c1.378 0 2.538.295 3.04.565.977.523 1.544 1.166 1.889 1.96.315.721.47 1.793.473 2.572l.018 11.13c.002 1.013-.097 2.257-.298 2.86-.396 1.202-1.146 1.946-2.063 2.462-.814.457-2.612.593-3.82.588l-11.05-.044c-1.657-.007-2.832-.534-3.626-1.386-.792-.851-1.212-2.06-1.212-3.485L.999 5.95c0-.829.196-1.827.474-2.437.345-.757.75-1.207 1.365-1.674C3.585 1.27 4.868.97 6.08.97zm-5.66 3.423c-1.976.089-3.204 1.658-3.214 3.29.019 1.443 1.635 3.481 2.884 4.53.12.099.154.109.33.18.062.025.198-.047.327-.135.36-.245.993-.947 1.648-1.738a7.67 7.67 0 0 0 1.031-1.683c.409-.89.261-1.599.235-1.888a3.983 3.983 0 0 0-.99-1.692 3.36 3.36 0 0 0-2.251-.864zm4.172 7.922a10.185 10.185 0 0 0-3.244.61c-.15.058-.26.1-.374.17-.057.036-.11.135-.105.292.017.433.29 1.278.624 2.27.384 1.135 1.066 2.27 1.844 2.74a3.23 3.23 0 0 0 2.53.342c.832-.243 1.595-.868 1.962-1.546.986-1.818.19-3.548-1.121-4.417-.447-.296-1.133-.445-1.89-.46-.074 0-.15-.002-.226-.001zm-8.432.038a6.201 6.201 0 0 0-.752.047c-.596.078-.932.273-1.29.51a3.177 3.177 0 0 0-1.365 1.979c-.075.552-.086 1.053.033 1.507.433 1.389 1.326 2.222 2.847 2.452.636.028 1.37-.063 1.99-.45 1.269-.782 2.08-3.17 2.412-4.742.053-.176.035-.357-.013-.42-.005-.067-.044-.113-.19-.183-.398-.192-1.32-.417-2.375-.6a7.68 7.68 0 0 0-1.297-.1z"/>
-                            </svg>
-                        </div>
-                        <h4 class="text-sm font-medium mb-1">DaVinci Resolve</h4>
-                        <span class="text-[12px] font-mono-tech text-white/40 uppercase tracking-wider">Color Grading</span>
-                    </div>
-                    
-                    <!-- Adobe Suite -->
-                    <div class="software-card">
-                        <div class="w-8 h-8 mb-4">
-                            <svg viewBox="0 0 24 24" class="w-full h-full opacity-60" fill="currentColor">
-                                <path d="M9.43 20.456l4.477-6.39L9.35 2.93l-.88 2.13H3.54l1.9 5.72h4.08l-1.4 4.04 3.31 5.67h-1.52l-2.5-3.97zm3.4-2.76l.75-2.17h1.14l-.73 2.17h-.56l-.6 1.8h-.56l.6-1.8zm7.67-8.35H14.5l-1.22 3.72h-.87L9.9 9.336H6.14l4.22 12.63h2.58l4.22-12.63h1.24zm-2.54 7.64l.78-2.36h.05l.78 2.36h-1.61z"/>
-                            </svg>
-                        </div>
-                        <h4 class="text-sm font-medium mb-1">Adobe Suite</h4>
-                        <span class="text-[12px] font-mono-tech text-white/40 uppercase tracking-wider">Design & Animation</span>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Divider -->
-            <div class="section-divider"></div>
-
-            <!-- 03. Education Section -->
-            <section id="education" class="max-w-2xl">
-                <header class="mb-10">
-                    <h2 class="text-[12px] font-mono-tech font-semibold tracking-[0.3em] uppercase text-white/50 mb-3 flex items-center gap-4">
-                        <span class="w-8 h-[1px] bg-white/20"></span> Education
-                    </h2>
-                </header>
-                
-                <div class="space-y-10">
-                    <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
-                        <div class="md:col-span-3">
-                            <span class="text-[12px] font-mono-tech text-white/50 uppercase tracking-wider">2017 — 2018</span>
-                        </div>
-                        <div class="md:col-span-9">
-                            <h3 class="font-display text-xl uppercase mb-1">MA Digital Effects</h3>
-                            <p class="text-sm font-medium text-slate-500 mb-3">Bournemouth University</p>
-                            <span class="inline-block text-[9px] font-mono-tech uppercase tracking-wider bg-white/10 px-3 py-1.5 rounded-sm mb-3">Chevening Scholarship</span>
-                            <p class="text-sm text-slate-400">Distinction graduate with focus on digital compositing and visual effects.</p>
-                        </div>
-                    </div>
-                    
-                    <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
-                        <div class="md:col-span-3">
-                            <span class="text-[12px] font-mono-tech text-white/30 uppercase tracking-wider">2006 — 2010</span>
-                        </div>
-                        <div class="md:col-span-9">
-                            <h3 class="font-display text-xl uppercase mb-1 text-white/60">BSc Computer Science</h3>
-                            <p class="text-sm font-medium text-slate-500/60 mb-3">Notre Dame University</p>
-                            <span class="inline-block text-[9px] font-mono-tech uppercase tracking-wider bg-white/5 px-3 py-1.5 rounded-sm mb-3 text-white/40">Graphics & Animation Concentration</span>
-                            <p class="text-sm text-slate-500/70">Foundation in computer graphics and animation principles.</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Divider -->
-            <div class="section-divider"></div>
-
-            <!-- 04. Languages Section -->
-            <section class="max-w-2xl">
-                <header class="mb-10">
-                    <h2 class="text-[12px] font-mono-tech font-semibold tracking-[0.3em] uppercase text-white/50 mb-3 flex items-center gap-4">
-                        <span class="w-8 h-[1px] bg-white/20"></span> Languages
-                    </h2>
-                </header>
-                
-                <div class="flex flex-wrap gap-8">
-                    <div class="flex items-center gap-3">
-                        <span class="text-sm font-medium">Arabic</span>
-                        <span class="text-[12px] font-mono-tech text-white/40 uppercase tracking-wider ml-2">Native</span>
-                    </div>
-                    <div class="flex items-center gap-3">
-                        <span class="text-sm font-medium">English</span>
-                        <span class="text-[12px] font-mono-tech text-white/40 uppercase tracking-wider ml-2">Fluent</span>
-                    </div>
-                    <div class="flex items-center gap-3">
-                        <span class="text-sm font-medium">French</span>
-                        <span class="text-[12px] font-mono-tech text-white/40 uppercase tracking-wider ml-2">Conversational</span>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Divider -->
-            <div class="section-divider"></div>
-
-            <!-- 05. Contact Section -->
-            <section id="contact" class="max-w-2xl">
-                <header class="mb-10">
-                    <h2 class="text-[12px] font-mono-tech font-semibold tracking-[0.3em] uppercase text-white/50 mb-3 flex items-center gap-4">
-                        <span class="w-8 h-[1px] bg-white/20"></span> Contact
-                    </h2>
-                </header>
-                
-                <div class="space-y-4 mb-10">
-                    <a href="mailto:rany.bechara@gmail.com" class="contact-link">
-                        <span class="material-symbols-outlined text-lg">mail</span>
-                        <span class="text-sm">rany.bechara@gmail.com</span>
-                    </a>
-                    <div class="contact-link">
-                        <span class="material-symbols-outlined text-lg">phone</span>
-                        <span class="text-sm">+44 7960505341</span>
-                    </div>
-                    <div class="contact-link">
-                        <span class="material-symbols-outlined text-lg">location_on</span>
-                        <span class="text-sm">London, UK</span>
-                    </div>
-                    <a href="http://www.rany.co/" class="contact-link">
-                        <span class="material-symbols-outlined text-lg">language</span>
-                        <span class="text-sm">www.rany.co</span>
-                    </a>
-                </div>
-                
-                <!-- Watch Reel CTA -->
-                <div class="p-8 rounded-lg border border-white/10 bg-white/5 print-hidden">
-                    <p class="text-[12px] font-mono-tech uppercase tracking-widest text-white/40 mb-4">Portfolio Reel</p>
-                    <button onclick="toggleVideoPanel()" class="inline-flex items-center gap-4 group cursor-pointer">
-                        <span class="font-display text-xl uppercase">Watch My Work</span>
-                        <div class="w-11 h-11 rounded-full border border-white/20 flex items-center justify-center group-hover:bg-white group-hover:text-charcoal transition-all">
-                            <span class="material-symbols-outlined !text-lg">play_arrow</span>
-                        </div>
-                    </button>
-                    <p class="text-xs text-slate-500 mt-4">Compilation of recent VFX and simulation work.</p>
-                </div>
-            </section>
-
-            <!-- Footer -->
-            <footer class="pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between text-[12px] font-mono-tech uppercase tracking-widest text-white/30 gap-4">
-                <p>© 2026 Rany Bechara</p>
-                <div class="flex gap-6">
-                    <a href="mailto:rany.bechara@gmail.com" class="hover:text-white transition-colors">Email</a>
-                    <a href="http://www.rany.co/" class="hover:text-white transition-colors">Website</a>
-                </div>
-            </footer>
-
-        </main>
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="index.html">Rany Bechara</a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html#credits">Film &amp; TV</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#courses">Courses</a>
+        <a href="cv.html" aria-current="page">Experience</a>
+      </nav>
+      <button class="theme-btn" type="button" data-theme-toggle aria-label="Switch to light theme">
+          <svg class="sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        </button>
     </div>
+  </header>
 
-    <script>
-        function toggleVideoPanel() {
-            const panel = document.getElementById('videoPanel');
-            panel.classList.toggle('open');
-        }
-    </script>
+  <main id="main" class="wrap cvp">
+    <section class="cvp-hero">
+      <div class="cvp-intro">
+        <span class="label accent">Experience &amp; CV</span>
+        <h1 id="cv-title">Creature<br>technical<br>director</h1>
+        <span class="cvp-org">Industrial Light &amp; Magic, London</span>
+      </div>
+      <div class="cvp-side">
+        <p id="cv-bio" class="cvp-bio"></p>
+        <div class="cvp-actions">
+          <a class="pill" href="assets/Rany-Bechara-CV.pdf" download="Rany-Bechara-CV.pdf">Download PDF <span aria-hidden="true">↓</span></a>
+          <button class="ghost-btn" type="button" data-print>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2M6 14h12v7H6z"/></svg>
+            Print
+          </button>
+          <a class="text-link" data-email href="mailto:rany.bechara@gmail.com">Contact me</a>
+        </div>
+      </div>
+    </section>
 
+    <section class="cvp-sec" aria-labelledby="exp-h">
+      <div class="cvp-head"><h2 id="exp-h">Experience</h2><span class="label" id="exp-meta"></span></div>
+      <div id="cv-jobs" class="cvp-list"></div>
+    </section>
+
+    <section class="cvp-sec" aria-labelledby="edu-h">
+      <div class="cvp-head"><h2 id="edu-h">Education</h2></div>
+      <div id="cv-edu" class="cvp-list"></div>
+    </section>
+
+    <section class="cvp-sec" aria-labelledby="ft-h">
+      <div class="cvp-head"><h2 id="ft-h">Film &amp; TV</h2><a class="label" href="index.html#credits">Posters &amp; IMDb links ↗</a></div>
+      <ul id="cv-credits" class="cvp-credits"></ul>
+    </section>
+
+    <section class="cvp-grid">
+      <div><h2>Software</h2><ul id="cv-software" class="cvp-sw"></ul></div>
+      <div><h2>Certificates</h2><ul id="cv-certs" class="cvp-certs"></ul></div>
+      <div class="cvp-stack">
+        <div><h2>Languages</h2><dl id="cv-langs" class="cvp-langs"></dl></div>
+        <div><h2>Interests</h2><ul id="cv-interests" class="cvp-tags"></ul></div>
+      </div>
+    </section>
+    <p class="label" id="cv-note"></p>
+  </main>
+
+  <!-- One-page A4 version: only shown when printing (and used to make the PDF) -->
+  <div id="cv-print" class="cv-print" aria-hidden="true"></div>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="cta">
+        <p>Have a project in mind?</p>
+        <a class="pill" data-email href="mailto:rany.bechara@gmail.com">Contact me</a>
+      </div>
+      <div class="meta">
+        <nav id="social" aria-label="Elsewhere"></nav>
+        <span>London · © <span id="year">2026</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data/site.js"></script>
+  <script src="assets/js/site.js"></script>
 </body>
 </html>

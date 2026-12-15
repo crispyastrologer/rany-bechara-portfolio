@@ -31,8 +31,14 @@
     - All images and clips live in assets/media/<project-slug>/.
       To use different images, drop them in that folder and change the
       paths here.
-*/
 
+  EXPERIENCE & CV  (cv.html and the one-page PDF)
+    - cv.jobs: newest first. Roles marked "early": true appear as one
+      line each on the one-page PDF; the CV page shows everything.
+    - printPoints (optional): shorter bullet points used only on the PDF.
+    - The PDF (assets/Rany-Bechara-CV.pdf) is rebuilt automatically
+      when this file is pushed to GitHub.
+*/
 window.SITE = {
   "reel": {
     "vimeo": "868736096"
@@ -663,5 +669,201 @@ window.SITE = {
         }
       ]
     }
-  ]
+  ],
+  "cv": {
+    "title": "Creature Technical Director",
+    "printTitle": "Creature Technical Director · CG Artist",
+    "bio": "CG artist with over a decade of experience, now focused on creature simulation for film and series. I specialise in muscle, skin, fur and cloth, blending artistic instinct with technical problem-solving, shaped by projects across the Middle East and the UK, from music videos and ads to VR and research.",
+    "location": "London, UK",
+    "jobs": [
+      {
+        "start": "Jan 2024",
+        "end": "Present",
+        "role": "Creature Technical Director",
+        "org": "Industrial Light & Magic (ILM)",
+        "points": [
+          "Use Houdini and proprietary tools to create high-quality simulations of muscles, skin, fur and cloth.",
+          "Collaborate with rigging, animation and lighting teams to ensure seamless integration.",
+          "Develop and share tools to streamline workflows and improve efficiency.",
+          "Support colleagues by sharing knowledge and troubleshooting technical challenges."
+        ]
+      },
+      {
+        "start": "Nov 2021",
+        "end": "Dec 2023",
+        "role": "Tech Anim Key Artist",
+        "org": "Moving Picture Company (MPC)",
+        "points": [
+          "Worked on creature simulations for fur, feathers, skin and fat using Houdini and in-house tools.",
+          "Developed custom tools and solutions to enhance workflow efficiency.",
+          "Contributed to projects including Prehistoric Planet, Sonic, Percy Jackson, Halo and Disenchanted."
+        ]
+      },
+      {
+        "start": "Oct 2020",
+        "end": "Oct 2021",
+        "role": "Research Assistant",
+        "org": "University of Dundee",
+        "points": [
+          "Used advanced scanning technology to reconstruct human faces for research purposes.",
+          "Created textures, hair systems and eye rigs using Blender.",
+          "Integrated digital models with facial adornments like jewellery and glasses."
+        ]
+      },
+      {
+        "start": "Aug 2019",
+        "end": "Aug 2020",
+        "role": "Digital Design Teacher",
+        "org": "Wellspring Learning Community",
+        "points": [
+          "Designed and taught a curriculum focused on coding, 3D design and AR animation.",
+          "Introduced students to Blender 3D and programming concepts."
+        ],
+        "printPoints": [
+          "Designed and taught a curriculum focused on coding, 3D design and AR animation, introducing students to Blender 3D and programming."
+        ]
+      },
+      {
+        "start": "Jun 2015",
+        "end": "Aug 2017",
+        "role": "Digital Designer / Team Leader",
+        "org": "Cre8mania",
+        "points": [
+          "Led the 3D department, working on holograms, VR, mobile gaming and visualisation projects.",
+          "Created projection mapping for Black Nightclub and stereoscopic holograms for Smart Valley."
+        ]
+      },
+      {
+        "start": "Feb 2013",
+        "end": "Apr 2013",
+        "role": "3D Generalist",
+        "org": "Spatial Thinking",
+        "points": [
+          "Created 3D graphics and integrated them with EON Reality (VR software) to develop a stereoscopic interactive program.",
+          "Trained 12 employees at EON Reality in the UK on 3ds Max."
+        ],
+        "early": true
+      },
+      {
+        "start": "Nov 2012",
+        "end": "May 2013",
+        "role": "Digital Artist",
+        "org": "Feer Mcqueen",
+        "points": [
+          "Worked alongside graphic designers to create website animations and 3D visualisations for marketing.",
+          "Produced corporate videos and motion graphics."
+        ],
+        "early": true
+      },
+      {
+        "start": "Jan 2011",
+        "end": "Oct 2012",
+        "role": "Compositor",
+        "org": "W&P Productions",
+        "points": [
+          "Post-production for music videos: green screen keying, compositing, title animation and colour grading."
+        ],
+        "early": true
+      },
+      {
+        "start": "Jun 2010",
+        "end": "Nov 2010",
+        "role": "Animator",
+        "org": "Global Aim",
+        "points": [
+          "Created animations and worked on compositing and post-production for client websites and music videos.",
+          "Travelled to Qatar to assist in the TV broadcast of the Doha music festival."
+        ],
+        "early": true
+      }
+    ],
+    "education": [
+      {
+        "start": "Sep 2017",
+        "end": "Sep 2018",
+        "degree": "MA in Digital Effects",
+        "school": "Bournemouth University",
+        "note": "Awarded a Chevening Scholarship to study in the United Kingdom for a year. Completed the MA with Distinction.",
+        "short": "Chevening Scholarship, Distinction"
+      },
+      {
+        "start": "Sep 2006",
+        "end": "Jun 2010",
+        "degree": "BSc in Computer Science",
+        "school": "Notre Dame University",
+        "note": "Concentration in graphics and animation.",
+        "short": "Graphics & animation"
+      }
+    ],
+    "software": [
+      {
+        "name": "Houdini",
+        "use": "Procedural simulations"
+      },
+      {
+        "name": "Blender",
+        "use": "3D modelling & animation"
+      },
+      {
+        "name": "3ds Max",
+        "use": "3D modelling"
+      },
+      {
+        "name": "Nuke",
+        "use": "Compositing"
+      },
+      {
+        "name": "Katana",
+        "use": "Look development"
+      },
+      {
+        "name": "DaVinci Resolve",
+        "use": "Colour grading"
+      },
+      {
+        "name": "Adobe Suite",
+        "use": "Design & animation"
+      }
+    ],
+    "certificates": [
+      {
+        "name": "Chevening Scholarship",
+        "from": "UK Foreign & Commonwealth Office",
+        "year": "2017"
+      },
+      {
+        "name": "IELTS English language assessment (7.5)",
+        "from": "British Council",
+        "year": "2016"
+      },
+      {
+        "name": "3ds Max Certified Professional",
+        "from": "Autodesk",
+        "year": "2013"
+      }
+    ],
+    "languages": [
+      {
+        "name": "Arabic",
+        "level": "Native"
+      },
+      {
+        "name": "English",
+        "level": "Fluent"
+      },
+      {
+        "name": "French",
+        "level": "Conversational"
+      }
+    ],
+    "interests": [
+      "Music",
+      "Technology",
+      "Culinary arts",
+      "Videography",
+      "Comics",
+      "Coffee"
+    ],
+    "printNote": "References available upon request"
+  }
 };

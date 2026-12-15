@@ -1,6 +1,6 @@
-# Re-cuts the homepage loop and rebuilds the shareable project pages
-# whenever data/site.js (or the project page template) changes.
-name: Build homepage video and project pages
+# Re-cuts the homepage loop, rebuilds the shareable project pages and the
+# one-page CV PDF whenever the content or those page templates change.
+name: Build homepage video, project pages and CV PDF
 
 on:
   push:
@@ -8,6 +8,9 @@ on:
       - data/site.js
       - project.html
       - tools/build-pages.js
+      - cv.html
+      - assets/js/site.js
+      - assets/css/site.css
   workflow_dispatch:
 
 permissions:
@@ -24,13 +27,24 @@ jobs:
         run: node tools/build-hero.js
       - name: Build project pages
         run: node tools/build-pages.js
+      - name: Build CV PDF
+        run: |
+          cp assets/Rany-Bechara-CV.pdf /tmp/old-cv.pdf 2>/dev/null || true
+          google-chrome --headless=new --no-sandbox --disable-gpu --no-pdf-header-footer \
+            --run-all-compositor-stages-before-draw --virtual-time-budget=15000 \
+            --print-to-pdf=assets/Rany-Bechara-CV.pdf "file://$GITHUB_WORKSPACE/cv.html"
+          # Chrome stamps every PDF with a new date: keep the old file if the CV itself didn't change
+          if [ -f /tmp/old-cv.pdf ] && command -v pdftotext >/dev/null && \
+             [ "$(pdftotext -layout /tmp/old-cv.pdf - | md5sum)" = "$(pdftotext -layout assets/Rany-Bechara-CV.pdf - | md5sum)" ]; then
+            cp /tmp/old-cv.pdf assets/Rany-Bechara-CV.pdf
+          fi
       - name: Save the results
         run: |
-          if [ -n "$(git status --porcelain assets/media/hero work sitemap.xml)" ]; then
+          if [ -n "$(git status --porcelain assets/media/hero work sitemap.xml assets/Rany-Bechara-CV.pdf)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-            git add assets/media/hero work sitemap.xml
-            git commit -m "Update homepage video and project pages"
+            git add assets/media/hero work sitemap.xml assets/Rany-Bechara-CV.pdf
+            git commit -m "Update homepage video, project pages and CV PDF"
             git push
           else
             echo "Homepage video and project pages already up to date."
