@@ -93,61 +93,71 @@ window.SITE = {
       "title": "Avengers: Doomsday",
       "type": "Film",
       "year": 2026,
-      "poster": "assets/img/posters/avengers-doomsday.jpg"
+      "poster": "assets/img/posters/avengers-doomsday.jpg",
+      "imdb": "https://www.imdb.com/title/tt21357150/"
     },
     {
       "title": "Fantastic Four: First Steps",
       "type": "Film",
       "year": 2025,
-      "poster": "assets/img/posters/fantastic-four.jpg"
+      "poster": "assets/img/posters/fantastic-four.jpg",
+      "imdb": "https://www.imdb.com/title/tt10676052/"
     },
     {
       "title": "Mufasa",
       "type": "Film",
       "year": 2024,
-      "poster": "assets/img/posters/mufasa.jpg"
+      "poster": "assets/img/posters/mufasa.jpg",
+      "imdb": "https://www.imdb.com/title/tt13186482/"
     },
     {
       "title": "Life on Our Planet",
       "type": "Series",
       "year": 2023,
-      "poster": "assets/img/posters/life-on-our-planet.jpg"
+      "poster": "assets/img/posters/life-on-our-planet.jpg",
+      "imdb": "https://www.imdb.com/title/tt23181388/"
     },
     {
       "title": "Percy Jackson",
       "type": "Series",
       "year": 2023,
-      "poster": "assets/img/posters/percy-jackson.jpg"
+      "poster": "assets/img/posters/percy-jackson.jpg",
+      "imdb": "https://www.imdb.com/title/tt12324366/"
     },
     {
       "title": "Prehistoric Planet",
       "type": "Series",
       "year": 2022,
-      "poster": "assets/img/posters/prehistoric-planet.jpg"
+      "poster": "assets/img/posters/prehistoric-planet.jpg",
+      "imdb": "https://www.imdb.com/title/tt10324164/"
     },
     {
       "title": "Nope",
       "type": "Film",
       "year": 2022,
-      "poster": "assets/img/posters/nope.jpg"
+      "poster": "assets/img/posters/nope.jpg",
+      "imdb": "https://www.imdb.com/title/tt10954984/"
     },
     {
       "title": "Sonic the Hedgehog 2",
       "type": "Film",
       "year": 2022,
-      "poster": "assets/img/posters/sonic-2.jpg"
+      "poster": "assets/img/posters/sonic-2.jpg",
+      "imdb": "https://www.imdb.com/title/tt12412888/"
     },
     {
       "title": "Halo",
       "type": "Series",
       "year": 2022,
-      "poster": "assets/img/posters/halo.jpg"
+      "poster": "assets/img/posters/halo.jpg",
+      "imdb": "https://www.imdb.com/title/tt2934286/"
     },
     {
       "title": "Disenchanted",
       "type": "Film",
       "year": 2022,
-      "poster": "assets/img/posters/disenchanted.jpg"
+      "poster": "assets/img/posters/disenchanted.jpg",
+      "imdb": "https://www.imdb.com/title/tt1596342/"
     }
   ],
   "courses": [

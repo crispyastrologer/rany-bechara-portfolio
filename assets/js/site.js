@@ -100,12 +100,13 @@
   // Home: credits with poster preview
   const list = $('#credit-list');
   if (list) {
-    list.innerHTML = S.credits.map((c, i) => `<li class="credit${i === 0 ? ' active' : ''}" data-i="${i}">
-      <img src="${esc(c.poster)}" alt="" loading="lazy"><span class="t">${esc(c.title)}</span><span class="m">${esc(c.type)} · ${esc(c.year)}</span></li>`).join('');
-    const img = $('#poster-img'), cap = $('#poster-cap');
+    list.innerHTML = S.credits.map((c, i) => `<li><a class="credit${i === 0 ? ' active' : ''}" data-i="${i}"${c.imdb ? ` href="${esc(c.imdb)}" target="_blank" rel="noopener" title="${esc(c.title)} on IMDb"` : ''}>
+      <img src="${esc(c.poster)}" alt="" loading="lazy"><span class="t">${esc(c.title)}</span><span class="m">${esc(c.type)} · ${esc(c.year)}${c.imdb ? '<span class="go"> ↗</span>' : ''}</span></a></li>`).join('');
+    const img = $('#poster-img'), cap = $('#poster-cap'), plink = $('#poster-link');
     const show = (i) => {
       const c = S.credits[i];
       img.src = c.poster; img.alt = c.title + ' poster';
+      if (plink) { if (c.imdb) { plink.href = c.imdb; plink.removeAttribute('aria-disabled'); } else { plink.removeAttribute('href'); } plink.title = c.imdb ? c.title + ' on IMDb' : ''; }
       cap.textContent = `${c.title} · ${c.type} · ${c.year}`;
       list.querySelectorAll('.credit').forEach((el) => el.classList.toggle('active', +el.dataset.i === i));
     };
