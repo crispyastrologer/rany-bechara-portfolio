@@ -31,8 +31,8 @@ window.SITE = {
   "reel": {
     "vimeo": "868736096"
   },
-  "heroVideo": "assets/media/icelandic-environment/v0.mp4",
-  "heroPoster": "assets/media/icelandic-environment/0.jpg",
+  "heroVideo": "assets/media/hero/hero-reel.mp4",
+  "heroPoster": "assets/media/hero/hero-reel.jpg",
   "email": "rany.bechara@gmail.com",
   "skillshare": "https://www.skillshare.com/en/user/ranybechara",
   "social": [
