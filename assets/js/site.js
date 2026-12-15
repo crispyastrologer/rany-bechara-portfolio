@@ -25,7 +25,7 @@
     const src = p.cover || first.img || first.video;
     if (!src) return '';
     if (p.coverFit === 'contain') cls += ' fit';
-    return /\.mp4$/.test(src) ? loop(src, cls, p.title) : `<img src="${esc(src)}" alt="${esc(p.title)}" loading="lazy" class="${cls}"${p.coverFit === 'contain' ? ' data-fill' : ''}>`;
+    return /\.mp4$/.test(src) ? loop(src, cls, p.title) : `<img src="${esc(src)}" alt="${esc(p.title)}" loading="lazy" class="${cls}"${p.coverFit === 'contain' && !p.coverBg ? ' data-fill' : ''}>`;
   }
 
   // Uncropped covers: fill the space around the picture with its own edge colour.
@@ -41,7 +41,8 @@
   }, true);
 
   function card(p, big) {
-    return `<a class="card${big ? ' big' : ''}" href="${url(p)}"><div class="frame">${coverHTML(p)}</div>
+    const bg = p.coverFit === 'contain' && /^#[0-9a-f]{3,8}$/i.test(p.coverBg || '') ? ` style="background:${p.coverBg}"` : '';
+    return `<a class="card${big ? ' big' : ''}" href="${url(p)}"><div class="frame"${bg}>${coverHTML(p)}</div>
       <div class="cap"><b>${esc(p.cardTitle || p.title)}</b><span class="label">${esc(p.tool)}</span></div></a>`;
   }
 

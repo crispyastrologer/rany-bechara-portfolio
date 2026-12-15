@@ -307,7 +307,8 @@ window.SITE = {
           "img": "assets/media/saint-seiya/3.jpg"
         }
       ],
-      "coverFit": "contain"
+      "coverFit": "contain",
+      "coverBg": "#D48216"
     },
     {
       "slug": "procedural-goo",
