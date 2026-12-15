@@ -24,8 +24,21 @@
     const first = p.media.find((m) => m.img || m.video) || {};
     const src = p.cover || first.img || first.video;
     if (!src) return '';
-    return /\.mp4$/.test(src) ? loop(src, cls, p.title) : `<img src="${esc(src)}" alt="${esc(p.title)}" loading="lazy" class="${cls}">`;
+    if (p.coverFit === 'contain') cls += ' fit';
+    return /\.mp4$/.test(src) ? loop(src, cls, p.title) : `<img src="${esc(src)}" alt="${esc(p.title)}" loading="lazy" class="${cls}"${p.coverFit === 'contain' ? ' data-fill' : ''}>`;
   }
+
+  // Uncropped covers: fill the space around the picture with its own edge colour.
+  document.addEventListener('load', (e) => {
+    const img = e.target;
+    if (!(img instanceof HTMLImageElement) || !img.hasAttribute('data-fill')) return;
+    try {
+      const c = document.createElement('canvas'); c.width = c.height = 1;
+      const x = c.getContext('2d'); x.drawImage(img, 2, 2, 1, 1, 0, 0, 1, 1);
+      const [r, g, b] = x.getImageData(0, 0, 1, 1).data;
+      img.parentElement.style.background = `rgb(${r},${g},${b})`;
+    } catch (err) { /* keep the default background */ }
+  }, true);
 
   function card(p, big) {
     return `<a class="card${big ? ' big' : ''}" href="${url(p)}"><div class="frame">${coverHTML(p)}</div>
@@ -85,8 +98,11 @@
       (a ? card(a, true) : '') +
       (b || c ? `<div class="stack">${b ? card(b) : ''}${c ? card(c) : ''}</div>` : '') +
       others.map((p) => card(p)).join('') +
-      `<a class="more" href="projects.html"><span class="h">More projects</span>
-        <p>${rest.map((p) => esc(p.title)).join(' · ')}</p><span class="go">See all projects →</span></a>`;
+      `<a class="card more" href="projects.html"><div class="frame mosaic">${rest.slice(0, 4).map((p) => {
+          const c = p.cover || (p.media.find((m) => m.img || m.video) || {}).img || (p.media.find((m) => m.video) || {}).video || '';
+          return `<img src="${esc(c.replace(/\.mp4$/, '.jpg'))}" alt="" loading="lazy">`;
+        }).join('')}<span class="count">+${rest.length}</span></div>
+        <div class="cap"><b>More projects</b><span class="label">See all →</span></div></a>`;
     watch(feat);
   }
 

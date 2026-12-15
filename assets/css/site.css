@@ -84,16 +84,20 @@ h1, h2, h3, p { margin: 0; }
 .card .frame { overflow: hidden; background: var(--panel); }
 .card img, .card video { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .5s; }
 .card.big { grid-column: span 2; }
-.card.big img, .card.big video { aspect-ratio: 16 / 10; }
+.card.big .frame { flex: 1; }
+.card.big img, .card.big video { aspect-ratio: auto; height: 100%; min-height: 320px; }
 .card:hover img, .card:hover video { transform: scale(1.03); }
 .card .cap { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; }
 .card .cap b { font-weight: 600; color: var(--ink-strong); }
 .card .cap .label { white-space: nowrap; padding-top: 2px; }
-.more { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding: 28px; background: var(--panel); border: 1px solid var(--line); }
-.more .h { font-size: 28px; font-weight: 700; letter-spacing: -.02em; color: var(--ink-strong); }
-.more p { font-size: 15px; line-height: 1.7; color: var(--muted); }
-.more .go { font-weight: 600; color: var(--ink-strong); }
-@media (max-width: 640px) { .card.big { grid-column: auto; } }
+.card img.fit, .card video.fit { object-fit: contain; }
+.card .frame:has(.fit) img, .card .frame:has(.fit) video { transform: none; }
+.mosaic { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; aspect-ratio: 4 / 3; }
+.card .mosaic img { aspect-ratio: auto; width: 100%; height: 100%; object-fit: cover; filter: grayscale(.6) brightness(.55); transition: filter .4s; }
+.card.more:hover .mosaic img { transform: none; filter: grayscale(0) brightness(.75); }
+.mosaic .count { position: absolute; inset: 0; display: grid; place-items: center; font-size: clamp(36px, 4vw, 56px); font-weight: 800; letter-spacing: -.04em; color: var(--ink-strong); }
+.card.big .mosaic { aspect-ratio: 16 / 10; }
+@media (max-width: 640px) { .card.big { grid-column: auto; } .card.big img, .card.big video { aspect-ratio: 4 / 3; height: auto; min-height: 0; } }
 
 /* Courses */
 .courses { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px; align-items: center; background: var(--panel); border: 1px solid var(--line); padding: clamp(28px, 4vw, 56px); }
