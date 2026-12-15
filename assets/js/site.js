@@ -70,7 +70,20 @@
   const hero = $('#hero-media');
   if (hero) {
     const H = S.hero || { video: S.heroVideo, poster: S.heroPoster };
-    hero.innerHTML = `<video src="${esc(H.video)}" poster="${esc(H.poster)}" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>`;
+    const local = location.protocol === 'file:' && H.source && (H.shots || []).length;
+    if (!local) {
+      hero.innerHTML = `<video src="${esc(H.video)}" poster="${esc(H.poster)}" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>`;
+    } else {
+      // Opened from your computer: play the shot list straight from the reel,
+      // so changes saved in the editor show at once (the live site uses the cut file).
+      hero.innerHTML = `<video src="${esc(H.source)}" poster="${esc(H.poster)}" muted playsinline autoplay preload="auto" aria-hidden="true"></video>`;
+      const v = hero.querySelector('video'); let n = 0;
+      v.addEventListener('loadedmetadata', () => { v.currentTime = H.shots[0].start; v.play().catch(() => {}); }, { once: true });
+      v.addEventListener('timeupdate', () => {
+        if (v.currentTime >= H.shots[n].end || v.currentTime < H.shots[n].start - 1) { n = (n + 1) % H.shots.length; v.currentTime = H.shots[n].start; }
+      });
+      v.addEventListener('ended', () => { n = 0; v.currentTime = H.shots[0].start; v.play().catch(() => {}); });
+    }
   }
 
   // Home: credits with poster preview
