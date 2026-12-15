@@ -1,0 +1,13 @@
+# GitHub Pages settings.
+# These files stay in the repo (the editor and tools need them)
+# but are not published on www.rany.co.
+exclude:
+  - editor.html
+  - media-src
+  - tools
+  - archive
+  - reference
+  - DESIGN.md
+  - .opencode
+  - .vscode
+  - .github
