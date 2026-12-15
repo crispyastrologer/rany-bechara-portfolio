@@ -112,7 +112,6 @@ h1, h2, h3, p { margin: 0; }
 .card { display: flex; flex-direction: column; gap: 12px; }
 .card .frame { overflow: hidden; background: var(--panel); }
 .card img, .card video { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .5s; }
-.card.big { grid-column: span 2; }
 .card.big .frame { flex: 1; }
 .card.big img, .card.big video { aspect-ratio: auto; height: 100%; min-height: 320px; }
 .card:hover img, .card:hover video { transform: scale(1.03); }
@@ -126,7 +125,17 @@ h1, h2, h3, p { margin: 0; }
 .card.more:hover .mosaic img { transform: none; filter: grayscale(0) brightness(.75); }
 .mosaic .count { position: absolute; inset: 0; display: grid; place-items: center; font-size: clamp(36px, 4vw, 56px); font-weight: 800; letter-spacing: -.04em; color: #FFFFFF; }
 .card.big .mosaic { aspect-ratio: 16 / 10; }
-@media (max-width: 640px) { .card.big { grid-column: auto; } .card.big img, .card.big video { aspect-ratio: 4 / 3; height: auto; min-height: 0; } }
+/* Home page gallery: a wide lead card with two stacked beside it, then full rows */
+.featured { display: flex; flex-direction: column; gap: 28px; }
+.feat-top { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 28px; }
+.feat-top.solo { grid-template-columns: minmax(0, 1fr); }
+.feat-top.solo .card.big img, .feat-top.solo .card.big video { aspect-ratio: 21 / 9; height: auto; }
+.feat-row { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 28px; }
+@media (max-width: 900px) { .feat-row[style*="--n:4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .feat-top, .feat-row { grid-template-columns: minmax(0, 1fr); }
+  .card.big img, .card.big video { aspect-ratio: 4 / 3; height: auto; min-height: 0; }
+}
 
 /* Courses */
 .courses { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px; align-items: center; background: var(--panel); border: 1px solid var(--line); padding: clamp(28px, 4vw, 56px); }
@@ -198,3 +207,5 @@ h1, h2, h3, p { margin: 0; }
   .theme-btn::before { display: none; }
   .nav { order: 3; width: 100%; margin-left: 0; }
 }
+.feat-row[style*="--n:1"] .card img, .feat-row[style*="--n:1"] .card video, .feat-row[style*="--n:1"] .mosaic { aspect-ratio: 21 / 9; }
+.feat-row[style*="--n:1"] .mosaic { grid-template-columns: repeat(4, 1fr); }
