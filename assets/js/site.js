@@ -118,7 +118,7 @@
   if (feat) {
     const f = visible.filter((p) => p.featured).sort((a, b) => a.featured - b.featured);
     const rest = visible.filter((p) => !p.featured);
-    const [a, b, c, ...others] = f;
+    const [a, ...others] = f;
     const more = `<a class="card more" href="projects.html"><div class="frame mosaic">${rest.slice(0, 4).map((p) => {
         const c = p.cover || (p.media.find((m) => m.img || m.video) || {}).img || (p.media.find((m) => m.video) || {}).video || '';
         return `<img src="${esc(c.replace(/\.mp4$/, '.jpg'))}" alt="" loading="lazy">`;
@@ -132,7 +132,7 @@
       const n = Math.ceil(left / (nRows - i)); rows.push(tiles.splice(0, n)); left -= n;
     }
     feat.innerHTML =
-      (a ? `<div class="feat-top${b || c ? '' : ' solo'}">${card(a, true)}${b || c ? `<div class="stack">${b ? card(b) : ''}${c ? card(c) : ''}</div>` : ''}</div>` : '') +
+      (a ? `<div class="feat-top">${card(a, true)}</div>` : '') +
       rows.map((r) => `<div class="feat-row" style="--n:${r.length}">${r.join('')}</div>`).join('');
     watch(feat);
   }
