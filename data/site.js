@@ -324,6 +324,28 @@ window.SITE = {
       ]
     },
     {
+      "slug": "megascans-nishita-sky",
+      "title": "Megascans & Nishita sky",
+      "tool": "Blender",
+      "tags": [
+        "Blender"
+      ],
+      "year": 2021,
+      "summary": "Testing some Megascans in Blender Cycles and the Nishita sky model.",
+      "cover": "assets/media/megascans-nishita-sky/0.mp4",
+      "media": [
+        {
+          "video": "assets/media/megascans-nishita-sky/0.mp4",
+          "poster": "assets/media/megascans-nishita-sky/0.jpg"
+        },
+        {
+          "video": "assets/media/megascans-nishita-sky/1.mp4",
+          "poster": "assets/media/megascans-nishita-sky/1.jpg"
+        }
+      ],
+      "featured": 6
+    },
+    {
       "slug": "procedural-eyes",
       "title": "Procedural eyes",
       "tool": "Blender",
@@ -342,27 +364,6 @@ window.SITE = {
         {
           "video": "assets/media/procedural-eyes/1.mp4",
           "poster": "assets/media/procedural-eyes/1.jpg"
-        }
-      ]
-    },
-    {
-      "slug": "megascans-nishita-sky",
-      "title": "Megascans & Nishita sky",
-      "tool": "Blender",
-      "tags": [
-        "Blender"
-      ],
-      "year": 2021,
-      "summary": "Testing some Megascans in Blender Cycles and the Nishita sky model.",
-      "cover": "assets/media/megascans-nishita-sky/0.mp4",
-      "media": [
-        {
-          "video": "assets/media/megascans-nishita-sky/0.mp4",
-          "poster": "assets/media/megascans-nishita-sky/0.jpg"
-        },
-        {
-          "video": "assets/media/megascans-nishita-sky/1.mp4",
-          "poster": "assets/media/megascans-nishita-sky/1.jpg"
         }
       ]
     },
