@@ -254,29 +254,50 @@
   }
 
   // Folder access (Chrome / Edge). Elsewhere, Save downloads a site.js to copy in.
-  $('#connect').onclick = async () => {
-    if (!window.showDirectoryPicker) { setStatus('Folder access needs Chrome or Edge. Save will download site.js instead.'); $('#save').disabled = false; return; }
-    try {
-      const d = await showDirectoryPicker({ id: 'rany-site', mode: 'readwrite' });
-      await (await d.getDirectoryHandle('data')).getFileHandle('site.js');
-      dir = d; setStatus(`Connected to “${d.name}”`, true); $('#connect').textContent = 'Folder connected';
-    } catch (err) {
-      if (err.name !== 'AbortError') setStatus('That folder has no data/site.js. Pick the “site” folder.');
+  // Folder access (Chrome / Edge). The chosen folder is remembered for next time.
+  const canPick = 'showDirectoryPicker' in window;
+  const db = () => new Promise((ok, no) => { const r = indexedDB.open('rany-editor', 1); r.onupgradeneeded = () => r.result.createObjectStore('h'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+  const remember = async (h) => { try { const d = await db(); d.transaction('h', 'readwrite').objectStore('h').put(h, 'site'); } catch {} };
+  const recall = async () => { try { const d = await db(); return await new Promise((ok) => { const g = d.transaction('h').objectStore('h').get('site'); g.onsuccess = () => ok(g.result); g.onerror = () => ok(null); }); } catch { return null; } };
+  async function useFolder(d) {
+    await (await d.getDirectoryHandle('data')).getFileHandle('site.js');
+    dir = d; remember(d);
+    setStatus(`Connected to “${d.name}”: saves go straight into your site`, true);
+    $('#connect').textContent = 'Folder connected';
+  }
+  async function connect() {
+    if (!canPick) return false;
+    // Reuse the folder chosen last time (the browser may ask to allow it again).
+    const prev = await recall();
+    if (prev) {
+      try {
+        if ((await prev.queryPermission({ mode: 'readwrite' })) === 'granted' || (await prev.requestPermission({ mode: 'readwrite' })) === 'granted') { await useFolder(prev); return true; }
+      } catch {}
     }
-  };
+    try { await useFolder(await showDirectoryPicker({ id: 'rany-site', mode: 'readwrite' })); return true; }
+    catch (err) { if (err.name !== 'AbortError') setStatus('That folder has no data/site.js inside. Pick the “site” folder.'); return false; }
+  }
+  $('#connect').onclick = connect;
+  if (!canPick) { $('#connect').textContent = 'Use Chrome or Edge to save'; $('#connect').disabled = true; setStatus('This browser can’t save into folders. Save will download site.js instead.'); }
+  else recall().then(async (prev) => { if (prev && (await prev.queryPermission({ mode: 'readwrite' })) === 'granted') useFolder(prev).catch(() => {}); else if (prev) setStatus(`Last used “${prev.name}”. Press Save or Open to reconnect.`); });
+
   $('#save').onclick = async () => {
     try {
+      if (!dir && canPick) {
+        setStatus('Pick your “site” folder so changes save into the site…');
+        if (!(await connect())) { setStatus('Not saved: no folder chosen. Press Save again and pick the “site” folder.'); return; }
+      }
       if (dir) {
         const fh = await (await dir.getDirectoryHandle('data')).getFileHandle('site.js');
         const text = buildFile(await (await fh.getFile()).text());
         const w = await fh.createWritable(); await w.write(text); await w.close();
-        dirty = false; $('#save').disabled = true; setStatus('Saved. Refresh the site to see it.', true);
+        dirty = false; $('#save').disabled = true; setStatus('Saved into your site. Refresh the site to see it.', true);
       } else {
         const original = await fetch('data/site.js').then((r) => r.text()).catch(() => '/* Site content — see editor.html */\n');
         const a = document.createElement('a');
         a.href = URL.createObjectURL(new Blob([buildFile(original)], { type: 'text/javascript' }));
         a.download = 'site.js'; a.click();
-        setStatus('Downloaded site.js. Replace data/site.js with it.', true);
+        setStatus('Downloaded site.js (this browser can’t save into folders). Replace data/site.js with it.', true);
       }
     } catch (err) { setStatus('Could not save: ' + err.message); }
   };
