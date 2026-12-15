@@ -26,10 +26,10 @@ jobs:
         run: node tools/build-pages.js
       - name: Save the results
         run: |
-          if [ -n "$(git status --porcelain assets/media/hero work)" ]; then
+          if [ -n "$(git status --porcelain assets/media/hero work sitemap.xml)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-            git add assets/media/hero work
+            git add assets/media/hero work sitemap.xml
             git commit -m "Update homepage video and project pages"
             git push
           else

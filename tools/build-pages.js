@@ -35,4 +35,9 @@ for (const p of S.projects.filter((x) => !x.hidden)) {
   fs.writeFileSync(path.join(out, file), html);
 }
 for (const f of fs.readdirSync(out)) if (f.endsWith('.html') && !keep.has(f)) fs.unlinkSync(path.join(out, f));
-console.log(`Built ${keep.size} project pages in work/`);
+// Sitemap for Google: the main pages plus every project page
+const pages = ['', 'projects.html', 'cv.html', ...[...keep].sort().map((f) => `work/${f}`)];
+fs.writeFileSync(path.join(root, 'sitemap.xml'),
+  '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+  pages.map((u) => `  <url><loc>${SITE_URL}${u}</loc></url>`).join('\n') + '\n</urlset>\n');
+console.log(`Built ${keep.size} project pages in work/ and sitemap.xml`);

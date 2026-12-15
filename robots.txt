@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /editor.html
+
+Sitemap: https://www.rany.co/sitemap.xml
