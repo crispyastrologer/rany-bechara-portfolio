@@ -58,6 +58,15 @@
     syncThemeBtn();
   }));
   syncThemeBtn();
+  // Homepage sections open and close; a menu link or a #link opens its section
+  const openSec = (id) => { const d = id && document.getElementById(id); if (d && d.tagName === 'DETAILS') d.open = true; };
+  openSec(location.hash.slice(1));
+  window.addEventListener('hashchange', () => openSec(location.hash.slice(1)));
+  document.querySelectorAll('a[href*="#"]').forEach((a) => a.addEventListener('click', () => {
+    const u = new URL(a.href, location.href);
+    if (u.pathname === location.pathname) openSec(u.hash.slice(1));
+  }));
+
   // Contact buttons: open a new email AND copy the address, because many
   // browsers have no email app set up and the mailto link silently does nothing.
   let toast;
@@ -116,6 +125,7 @@
   // Home: credits with poster preview
   const list = $('#credit-list');
   if (list) {
+    const cc = $('#credit-count'); if (cc) cc.textContent = `${S.credits.length} titles`;
     list.innerHTML = S.credits.map((c, i) => `<li><a class="credit${i === 0 ? ' active' : ''}" data-i="${i}"${c.imdb ? ` href="${esc(c.imdb)}" target="_blank" rel="noopener" title="${esc(c.title)} on IMDb"` : ''}>
       <img src="${esc(c.poster)}" alt="" loading="lazy"><span class="t">${esc(c.title)}</span><span class="m">${esc(c.type)} · ${esc(c.year)}${c.imdb ? '<span class="go"> ↗</span>' : ''}</span></a></li>`).join('');
     const img = $('#poster-img'), cap = $('#poster-cap'), plink = $('#poster-link');
@@ -136,27 +146,26 @@
     const f = visible.filter((p) => p.featured).sort((a, b) => a.featured - b.featured);
     const rest = visible.filter((p) => !p.featured);
     const [a, ...others] = f;
-    const more = `<a class="card more" href="projects.html"><div class="frame mosaic">${rest.slice(0, 4).map((p) => {
-        const c = p.cover || (p.media.find((m) => m.img || m.video) || {}).img || (p.media.find((m) => m.video) || {}).video || '';
-        return `<img src="${esc(c.replace(/\.mp4$/, '.jpg'))}" alt="" loading="lazy">`;
-      }).join('')}<span class="count">+${rest.length}</span></div>
-      <div class="cap"><b>More projects</b><span class="label">See all →</span></div></a>`;
-    // Below the top row, every row is filled: split the cards into balanced rows of at most 4.
-    const tiles = [...others.map((p) => card(p)), ...(rest.length ? [more] : [])];
-    const rows = [];
-    const nRows = Math.ceil(tiles.length / 4);
-    for (let i = 0, left = tiles.length; i < nRows; i++) {
-      const n = Math.ceil(left / (nRows - i)); rows.push(tiles.splice(0, n)); left -= n;
-    }
+    const shown = [a, ...others.slice(0, 2)].filter(Boolean);
+    const left = visible.filter((p) => !shown.includes(p));
+    const thumb = (p) => {
+      const c = p.cover || (p.media.find((m) => m.img || m.video) || {}).img || (p.media.find((m) => m.video) || {}).video || '';
+      return `<img src="${esc(c.replace(/\.mp4$/, '.jpg'))}" alt="" loading="lazy">`;
+    };
+    const more = `<a class="card more" href="projects.html"><div class="frame mosaic">${left.slice(0, 4).map(thumb).join('')}<span class="count">+${left.length}</span></div>
+      <div class="cap"><b>${left.length} more projects</b><span class="label">See all →</span></div></a>`;
+    const tiles = [...others.slice(0, 2).map((p) => card(p)), ...(left.length ? [more] : [])];
     feat.innerHTML =
       (a ? `<div class="feat-top">${card(a, true)}</div>` : '') +
-      rows.map((r) => `<div class="feat-row" style="--n:${r.length}">${r.join('')}</div>`).join('');
+      (tiles.length ? `<div class="feat-row" style="--n:${tiles.length}">${tiles.join('')}</div>` : '');
+    const pc = $('#project-count'); if (pc) pc.textContent = `${visible.length} projects`;
     watch(feat);
   }
 
   // Courses
-  const courses = $('#course-imgs');
-  if (courses) courses.outerHTML = S.courses.map((c) => `<img src="${esc(c.img)}" alt="${esc(c.alt)}" loading="lazy">`).join('');
+  const courses = $('#course-list');
+  if (courses) courses.innerHTML = S.courses.map((c) => `<li><a href="${esc(c.url || S.skillshare)}" target="_blank" rel="noopener">
+      <img src="${esc(c.img)}" alt="" loading="lazy"><span class="t">${esc(c.title || c.alt)}</span><span class="label">Skillshare ↗</span></a></li>`).join('');
   document.querySelectorAll('[data-skillshare]').forEach((a) => { a.href = S.skillshare; });
 
   // All projects page, with filters
