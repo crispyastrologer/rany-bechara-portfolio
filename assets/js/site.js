@@ -69,7 +69,8 @@
   // Home: hero video
   const hero = $('#hero-media');
   if (hero) {
-    hero.innerHTML = `<video src="${esc(S.heroVideo)}" poster="${esc(S.heroPoster)}" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>`;
+    const H = S.hero || { video: S.heroVideo, poster: S.heroPoster };
+    hero.innerHTML = `<video src="${esc(H.video)}" poster="${esc(H.poster)}" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>`;
   }
 
   // Home: credits with poster preview

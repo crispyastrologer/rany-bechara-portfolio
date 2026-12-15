@@ -7,6 +7,12 @@
     - Listed in the order below (newest first).
     - poster: an image in assets/img/posters/
 
+  HOMEPAGE VIDEO
+    - hero.shots: the moments from your reel that loop at the top of
+      the home page, in order (times in seconds). Pick them visually
+      in editor.html → Homepage video. When the change is pushed to
+      GitHub, the loop is cut automatically (tools/build-hero.js).
+
   PROJECTS
     - featured: a number puts the project on the home page, in that
       order (1 = first, large). Remove it (or set null) to show the
@@ -31,8 +37,29 @@ window.SITE = {
   "reel": {
     "vimeo": "868736096"
   },
-  "heroVideo": "assets/media/hero/hero-reel.mp4",
-  "heroPoster": "assets/media/hero/hero-reel.jpg",
+  "hero": {
+    "source": "media-src/reel.mp4",
+    "video": "assets/media/hero/hero-reel.mp4",
+    "poster": "assets/media/hero/hero-reel.jpg",
+    "shots": [
+      {
+        "start": 1.8,
+        "end": 5.2
+      },
+      {
+        "start": 90.2,
+        "end": 93.8
+      },
+      {
+        "start": 60.1,
+        "end": 63.8
+      },
+      {
+        "start": 101.2,
+        "end": 105.2
+      }
+    ]
+  },
   "email": "rany.bechara@gmail.com",
   "skillshare": "https://www.skillshare.com/en/user/ranybechara",
   "social": [
