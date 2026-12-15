@@ -86,6 +86,10 @@ window.SITE = {
     {
       "label": "LinkedIn",
       "url": "https://www.linkedin.com/in/ranybechara/"
+    },
+    {
+      "label": "IMDb",
+      "url": "https://www.imdb.com/name/nm10075305/"
     }
   ],
   "credits": [

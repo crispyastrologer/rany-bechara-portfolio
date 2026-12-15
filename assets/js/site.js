@@ -4,7 +4,7 @@
   const $ = (sel, el = document) => el.querySelector(sel);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const visible = S.projects.filter((p) => !p.hidden);
-  const url = (p) => 'project.html?p=' + encodeURIComponent(p.slug);
+  const url = (p) => 'work/' + encodeURIComponent(p.slug) + '.html';
 
   // Looping clips (converted GIFs) load and play only while on screen.
   const poster = (src) => src.replace(/\.mp4$/, '.jpg');
@@ -162,9 +162,10 @@
   // Single project page
   const page = $('#project');
   if (page) {
-    const slug = new URLSearchParams(location.search).get('p');
+    const slug = window.PROJECT || new URLSearchParams(location.search).get('p');
     const i = visible.findIndex((p) => p.slug === slug);
     if (i < 0) { location.replace('projects.html'); return; }
+    if (!window.PROJECT && !location.protocol.startsWith('file')) { location.replace(url(visible[i])); return; }
     const p = visible[i];
     document.title = `${p.title} — Rany Bechara`;
     const media = p.media.map((m, n) => {

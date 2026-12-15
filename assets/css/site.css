@@ -220,3 +220,11 @@ a.credit[href] { cursor: pointer; }
 }
 .feat-row[style*="--n:1"] .card img, .feat-row[style*="--n:1"] .card video, .feat-row[style*="--n:1"] .mosaic { aspect-ratio: 21 / 9; }
 .feat-row[style*="--n:1"] .mosaic { grid-template-columns: repeat(4, 1fr); }
+
+/* Page not found */
+.notfound { min-height: 62vh; display: flex; flex-direction: column; justify-content: center; gap: 20px; padding-block: 80px; }
+.notfound h1 { margin: 0; font-size: clamp(40px, 6vw, 80px); font-weight: 800; letter-spacing: -.04em; line-height: .95; text-transform: uppercase; color: var(--ink-strong); max-width: 14ch; }
+.notfound .lede { font-size: 19px; color: var(--muted); max-width: 46ch; }
+.notfound .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 12px; }
+.notfound .text-link { color: var(--soft); text-decoration: none; font-weight: 500; }
+.notfound .text-link:hover { color: var(--ink-strong); }

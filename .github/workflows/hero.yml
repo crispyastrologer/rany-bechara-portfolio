@@ -1,10 +1,13 @@
-# Re-cuts the homepage loop whenever the shot list in data/site.js changes.
-name: Build homepage video
+# Re-cuts the homepage loop and rebuilds the shareable project pages
+# whenever data/site.js (or the project page template) changes.
+name: Build homepage video and project pages
 
 on:
   push:
     paths:
       - data/site.js
+      - project.html
+      - tools/build-pages.js
   workflow_dispatch:
 
 permissions:
@@ -19,14 +22,16 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: Cut the loop
         run: node tools/build-hero.js
-      - name: Save the new loop
+      - name: Build project pages
+        run: node tools/build-pages.js
+      - name: Save the results
         run: |
-          if [ -n "$(git status --porcelain assets/media/hero)" ]; then
+          if [ -n "$(git status --porcelain assets/media/hero work)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-            git add assets/media/hero
-            git commit -m "Re-cut homepage video from the new shot list"
+            git add assets/media/hero work
+            git commit -m "Update homepage video and project pages"
             git push
           else
-            echo "Homepage video already up to date."
+            echo "Homepage video and project pages already up to date."
           fi
