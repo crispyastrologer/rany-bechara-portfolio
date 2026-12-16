@@ -49,8 +49,8 @@ window.SITE = {
     "poster": "assets/media/hero/hero-reel.jpg",
     "shots": [
       {
-        "start": 1.8,
-        "end": 5.2
+        "start": 2,
+        "end": 4.5
       },
       {
         "start": 10.6,
@@ -58,7 +58,7 @@ window.SITE = {
       },
       {
         "start": 90.2,
-        "end": 93.8
+        "end": 93
       },
       {
         "start": 19.5,
@@ -66,11 +66,15 @@ window.SITE = {
       },
       {
         "start": 101.2,
-        "end": 105.2
+        "end": 104
       },
       {
         "start": 8,
         "end": 9.6
+      },
+      {
+        "start": 16.3,
+        "end": 19.3
       }
     ]
   },
@@ -256,38 +260,6 @@ window.SITE = {
       ]
     },
     {
-      "slug": "face-rig",
-      "title": "Face rig, skin & hair shader",
-      "tool": "Blender",
-      "tags": [
-        "Blender",
-        "Shaders",
-        "Scanning"
-      ],
-      "year": 2021,
-      "featured": 3,
-      "summary": "Head rig from 3D scans with skin shader and hair applied.",
-      "details": {
-        "Software": "Blender (Cycles)",
-        "Focus": "Rigging, skin and hair shading"
-      },
-      "cover": "assets/media/face-rig/0.mp4",
-      "media": [
-        {
-          "video": "assets/media/face-rig/0.mp4",
-          "poster": "assets/media/face-rig/0.jpg"
-        },
-        {
-          "video": "assets/media/face-rig/1.mp4",
-          "poster": "assets/media/face-rig/1.jpg"
-        },
-        {
-          "video": "assets/media/face-rig/2.mp4",
-          "poster": "assets/media/face-rig/2.jpg"
-        }
-      ]
-    },
-    {
       "slug": "saint-seiya",
       "title": "Saint Seiya",
       "tool": "Blender",
@@ -295,7 +267,7 @@ window.SITE = {
         "Blender"
       ],
       "year": 2020,
-      "featured": 4,
+      "featured": 3,
       "summary": "As part of my Blender learning journey I decided to model some characters and texture them all inside Blender. It’s still a work in progress that I am working on in my free time.",
       "body": [
         "I chose Saint Seiya, my favourite anime growing up.",
@@ -320,9 +292,38 @@ window.SITE = {
         {
           "img": "assets/media/saint-seiya/3.jpg"
         }
+      ]
+    },
+    {
+      "slug": "face-rig",
+      "title": "Face rig, skin & hair shader",
+      "tool": "Blender",
+      "tags": [
+        "Blender",
+        "Shaders",
+        "Scanning"
       ],
-      "coverFit": "contain",
-      "coverBg": "#D48216"
+      "year": 2021,
+      "summary": "Head rig from 3D scans with skin shader and hair applied.",
+      "details": {
+        "Software": "Blender (Cycles)",
+        "Focus": "Rigging, skin and hair shading"
+      },
+      "cover": "assets/media/face-rig/0.mp4",
+      "media": [
+        {
+          "video": "assets/media/face-rig/0.mp4",
+          "poster": "assets/media/face-rig/0.jpg"
+        },
+        {
+          "video": "assets/media/face-rig/1.mp4",
+          "poster": "assets/media/face-rig/1.jpg"
+        },
+        {
+          "video": "assets/media/face-rig/2.mp4",
+          "poster": "assets/media/face-rig/2.jpg"
+        }
+      ]
     },
     {
       "slug": "procedural-goo",
@@ -332,7 +333,6 @@ window.SITE = {
         "Houdini"
       ],
       "year": 2019,
-      "featured": 5,
       "summary": "A basic procedural (no simulation) goo asset in Houdini. I made it while I was working on a chocolate simulation project and didn’t end up using it.",
       "body": [
         "Hip file included in the video description."
@@ -375,8 +375,7 @@ window.SITE = {
           "video": "assets/media/megascans-nishita-sky/1.mp4",
           "poster": "assets/media/megascans-nishita-sky/1.jpg"
         }
-      ],
-      "featured": 6
+      ]
     },
     {
       "slug": "procedural-eyes",
