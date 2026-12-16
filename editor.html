@@ -68,6 +68,10 @@
   .shot .row { display: flex; flex-wrap: wrap; gap: 6px; }
   .shot button, .ctrl button { padding: 6px 12px; min-height: 36px; font-size: 13px; font-weight: 500; }
   .summary-line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center; }
+  .steps { padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+  .steps a { color: #fff; }
+  #login { width: min(640px, 94vw); }
+  #login .f { margin: 14px 0 6px; }
   .mono { font-family: "JetBrains Mono", monospace; font-size: 13px; }
   .rows { display: flex; flex-direction: column; gap: 12px; }
   .crow { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 16px; align-items: center; background: var(--panel); border: 1px solid var(--line); padding: 12px; }
@@ -109,8 +113,9 @@
 <header>
   <h1>Site editor</h1>
   <div class="actions">
-    <span id="status">Not connected to your site folder yet</span>
+    <span id="status">Loading…</span>
     <button id="connect" class="primary" type="button">Open my site folder</button>
+    <button id="signin" class="primary" type="button" hidden>Sign in</button>
     <button id="save" type="button" disabled>Save changes</button>
     <a href="index.html" target="_blank"><button type="button">View site ↗</button></a>
   </div>
@@ -185,6 +190,21 @@
   <div id="cv-form" class="form"></div>
 </main>
 
+<dialog id="login">
+  <h2>Sign in to publish</h2>
+  <p class="note">The editor publishes straight to your website's GitHub repository, so it needs a GitHub access key. You only do this once on each device; the key is kept in this browser only.</p>
+  <ol class="note steps">
+    <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub › New fine-grained access key</a> (sign in to GitHub if asked).</li>
+    <li>Name it “rany.co editor” and pick an expiry (a year is fine).</li>
+    <li>Under <b>Repository access</b> choose <b>Only select repositories</b> › <b>rany-bechara-portfolio</b>.</li>
+    <li>Under <b>Permissions › Repository permissions</b> set <b>Contents</b> to <b>Read and write</b>.</li>
+    <li>Press <b>Generate token</b>, copy it, and paste it here.</li>
+  </ol>
+  <label class="f">Access key<input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label>
+  <p class="note" id="login-msg"></p>
+  <div class="actions"><button id="login-go" class="primary" type="button">Sign in</button><button id="login-cancel" type="button">Cancel</button></div>
+</dialog>
+
 <dialog id="picker">
   <h2 id="pick-title">Choose a picture</h2>
   <p class="note" id="pick-note"></p>
@@ -195,7 +215,26 @@
 
 <script src="data/site.js"></script>
 <script>
-{
+(async () => {
+  // Online (rany.co/editor): content comes straight from GitHub and Publish commits to it.
+  // Opened from the PC (file://): content comes from the site folder and Save writes into it.
+  const ONLINE = location.protocol !== 'file:';
+  const REPO = 'crispyastrologer/rany-bechara-portfolio', BRANCH = 'master', API = 'https://api.github.com';
+  let token = (() => { try { return localStorage.getItem('rany-editor-token') || ''; } catch { return ''; } })();
+  let originalText = null, loadedSha = null;
+  const gh = async (path, opts = {}) => {
+    const r = await fetch(API + path, { ...opts, headers: { Accept: 'application/vnd.github+json', ...(token ? { Authorization: 'Bearer ' + token } : {}), ...(opts.body ? { 'Content-Type': 'application/json' } : {}) } });
+    if (!r.ok) { const e = new Error((await r.json().catch(() => ({}))).message || r.statusText); e.status = r.status; throw e; }
+    return r.status === 204 ? null : r.json();
+  };
+  const fromB64 = (b) => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g, '')), (c) => c.charCodeAt(0)));
+  const toB64 = (blob) => new Promise((res) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(',')[1] || ''); fr.readAsDataURL(blob); });
+  async function loadLatest() {
+    const f = await gh(`/repos/${REPO}/contents/data/site.js?ref=${BRANCH}&t=${Date.now()}`);
+    originalText = fromB64(f.content); loadedSha = f.sha;
+    const w = {}; new Function('window', originalText)(w); window.SITE = w.SITE;
+  }
+  if (ONLINE && token) { try { await loadLatest(); } catch (e) { console.warn('Could not load the latest content', e); } }
   const S = window.SITE;
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -209,9 +248,12 @@
   cap3();
 
   const coverOf = (p) => p.cover || (p.media.find((m) => m.img || m.video) || {}).img || (p.media.find((m) => m.video) || {}).video || '';
+  // Files added in the editor wait here until they're published (online) or saved (folder)
+  const pending = new Map(), urls = new Map();
+  const srcOf = (p) => { if (!p || !pending.has(p)) return p; if (!urls.has(p)) urls.set(p, URL.createObjectURL(pending.get(p))); return urls.get(p); };
   const visual = (src) => /\.mp4$/.test(src)
-    ? `<video src="${esc(src)}" poster="${esc(src.replace(/\.mp4$/, '.jpg'))}" muted loop playsinline preload="none" onmouseenter="this.play()" onmouseleave="this.pause()"></video>`
-    : `<img src="${esc(src)}" alt="" loading="lazy">`;
+    ? `<video src="${esc(srcOf(src))}" poster="${esc(srcOf(src.replace(/\.mp4$/, '.jpg')))}" muted loop playsinline preload="none" onmouseenter="this.play()" onmouseleave="this.pause()"></video>`
+    : `<img src="${esc(srcOf(src))}" alt="" loading="lazy">`;
 
   function itemHTML(p, i, zone) {
     const badge = zone === 'featured' ? `<span class="badge">${i + 1}${i === 0 ? ' · wide' : ''}</span>` : '';
@@ -281,17 +323,16 @@
   async function openPicker(p) {
     let files = p.media.map((m) => m.img || m.video).filter(Boolean);
     let note = 'Showing the pictures this project uses.';
-    if (dir) {
+    if (ONLINE || dir) {
       try {
-        let d = await dir.getDirectoryHandle('assets');
-        d = await (await d.getDirectoryHandle('media')).getDirectoryHandle(p.slug);
-        const names = [];
-        for await (const [name, h] of d.entries()) if (h.kind === 'file' && /\.(jpe?g|png|webp|gif|mp4)$/i.test(name)) names.push(name);
+        const names = (await listNames(['assets', 'media', p.slug])).filter((n) => /\.(jpe?g|png|webp|gif|mp4)$/i.test(n));
+        if (!names.length) throw new Error('empty');
         const mp4 = new Set(names.filter((n) => /\.mp4$/i.test(n)).map((n) => n.replace(/\.mp4$/i, '')));
         files = names.filter((n) => !(/\.jpe?g$/i.test(n) && mp4.has(n.replace(/\.jpe?g$/i, '')))).sort().map((n) => `assets/media/${p.slug}/${n}`);
         note = `Everything in assets/media/${p.slug}/. To add a new picture, copy it into that folder and open this again.`;
       } catch { note = `No media folder found for this project yet (assets/media/${p.slug}/).`; }
     } else note += ' Open your site folder to see every file in the project\'s media folder, including new ones you add.';
+    if (ONLINE) note = `Everything in this project's folder. To add new pictures, use the Projects tab.`;
     const cur = coverOf(p);
     $('#pick-title').textContent = `Picture for “${p.title}”`;
     $('#pick-note').textContent = note;
@@ -341,7 +382,8 @@
     catch (err) { if (err.name !== 'AbortError') setStatus('That folder has no data/site.js inside. Pick the “site” folder.'); return false; }
   }
   $('#connect').onclick = connect;
-  if (!canPick) { $('#connect').textContent = 'Use Chrome or Edge to save'; $('#connect').disabled = true; setStatus('This browser can’t save into folders. Save will download site.js instead.'); }
+  if (!ONLINE) setStatus('Not connected to your site folder yet');
+  if (ONLINE) {} else if (!canPick) { $('#connect').textContent = 'Use Chrome or Edge to save'; $('#connect').disabled = true; setStatus('This browser can’t save into folders. Save will download site.js instead.'); }
   else recall().then(async (prev) => { if (prev && (await prev.queryPermission({ mode: 'readwrite' })) === 'granted') useFolder(prev).catch(() => {}); else if (prev) setStatus(`Last used “${prev.name}”. Press Save or Open to reconnect.`); });
 
   // Uncropped pictures: remember their edge colour so the site can fill around them
@@ -356,7 +398,7 @@
         res('#' + [d[0], d[1], d[2]].map((v) => v.toString(16).padStart(2, '0')).join('').toUpperCase());
       } catch { res(null); } };
       img.onerror = () => res(null);
-      img.src = src.replace(/\.mp4$/i, '.jpg');
+      img.src = srcOf(src.replace(/\.mp4$/i, '.jpg'));
     });
   }
   async function fillColours() {
@@ -366,6 +408,7 @@
     }
   }
   $('#save').onclick = async () => {
+    if (ONLINE) return publish();
     await fillColours();
     try {
       if (!dir && canPick) {
@@ -528,18 +571,28 @@
   const slugify = (t) => String(t).toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'item';
 
   // Copy a file from the computer into the site folder; returns its path in the site
+  async function listNames(parts) {
+    const path = parts.join('/');
+    const names = new Set([...pending.keys()].filter((k) => k.startsWith(path + '/') && !k.slice(path.length + 1).includes('/')).map((k) => k.split('/').pop()));
+    if (ONLINE) { try { (await gh(`/repos/${REPO}/contents/${path}?ref=${BRANCH}`)).forEach((f) => f.type === 'file' && names.add(f.name)); } catch {} }
+    else if (dir) { try { let d = dir; for (const x of parts) d = await d.getDirectoryHandle(x); for await (const [n, h] of d.entries()) if (h.kind === 'file') names.add(n); } catch {} }
+    return [...names];
+  }
   async function needFolder() {
+    if (ONLINE) return token ? true : signIn();
     if (dir) return true;
     if (!canPick) { alert('Adding files needs Chrome or Edge.'); return false; }
     setStatus('Pick your “site” folder so new files can be copied into it…');
     return connect();
   }
   async function folderAt(parts) { let d = dir; for (const p of parts) d = await d.getDirectoryHandle(p, { create: true }); return d; }
-  async function freeName(d, name) {
+  async function freeName(parts, name) {
+    const taken = new Set(await listNames(parts));
     const dot = name.lastIndexOf('.'); const base = dot > 0 ? name.slice(0, dot) : name; const ext = dot > 0 ? name.slice(dot) : '';
-    for (let n = 0; ; n++) { const tryName = n ? `${base}-${n + 1}${ext}` : name; try { await d.getFileHandle(tryName); } catch { return tryName; } }
+    for (let n = 0; ; n++) { const tryName = n ? `${base}-${n + 1}${ext}` : name; if (!taken.has(tryName)) return tryName; }
   }
   async function saveInto(parts, name, blob) {
+    if (ONLINE) { const path = [...parts, name].join('/'); pending.set(path, blob); return path; }
     const d = await folderAt(parts);
     const fh = await d.getFileHandle(name, { create: true });
     const w = await fh.createWritable(); await w.write(blob); await w.close();
@@ -563,8 +616,8 @@
   }
   const safeName = (n) => { const dot = n.lastIndexOf('.'); return slugify(dot > 0 ? n.slice(0, dot) : n) + (dot > 0 ? n.slice(dot).toLowerCase() : ''); };
   const media = (src, cls = '') => /\.mp4$/i.test(src)
-    ? el('video', { src, poster: src.replace(/\.mp4$/i, '.jpg'), muted: true, loop: true, playsinline: true, preload: 'none', class: cls, onmouseenter: (e) => e.target.play(), onmouseleave: (e) => e.target.pause() })
-    : el('img', { src, alt: '', loading: 'lazy', class: cls });
+    ? el('video', { src: srcOf(src), poster: srcOf(src.replace(/\.mp4$/i, '.jpg')), muted: true, loop: true, playsinline: true, preload: 'none', class: cls, onmouseenter: (e) => e.target.play(), onmouseleave: (e) => e.target.pause() })
+    : el('img', { src: srcOf(src), alt: '', loading: 'lazy', class: cls });
 
   // ================= Film & TV tab =================
   function drawCredits() {
@@ -574,10 +627,9 @@
       const pbtn = el('button', { type: 'button', class: 'poster', title: 'Change poster', onclick: async () => {
         if (!(await needFolder())) return;
         const [f] = await chooseFiles('image/*'); if (!f) return;
-        const d = await folderAt(['assets', 'img', 'posters']);
-        const name = await freeName(d, slugify(c.title || 'poster') + (f.name.match(/\.\w+$/) || ['.jpg'])[0].toLowerCase());
+        const name = await freeName(['assets', 'img', 'posters'], slugify(c.title || 'poster') + (f.name.match(/\.\w+$/) || ['.jpg'])[0].toLowerCase());
         c.poster = await saveInto(['assets', 'img', 'posters'], name, f); changed(); redraw();
-      } }, c.poster ? el('img', { src: c.poster, alt: '' }) : el('span', { class: 'note', text: 'Add poster' }));
+      } }, c.poster ? el('img', { src: srcOf(c.poster), alt: '' }) : el('span', { class: 'note', text: 'Add poster' }));
       box.append(el('div', { class: 'crow' }, pbtn,
         el('div', { class: 'fields' },
           field(c, 'title', 'Title'), field(c, 'type', 'Type', 'select:Film,Series,Short,Game,Ad'), field(c, 'year', 'Year', 'number'),
@@ -640,8 +692,7 @@
           const files = await chooseFiles('image/*,video/mp4', true);
           for (const file of files) {
             const parts = ['assets', 'media', p.slug];
-            const d = await folderAt(parts);
-            const name = await freeName(d, safeName(file.name));
+            const name = await freeName(parts, safeName(file.name));
             const path = await saveInto(parts, name, file);
             if (/\.mp4$/i.test(name)) {
               const still = await stillFrame(file);
@@ -703,8 +754,77 @@
 
   drawCredits(); drawProjects(); drawCV();
 
+  // ================= Online: sign in and publish to GitHub =================
+  function signIn() {
+    return new Promise((done) => {
+      const dlg = $('#login'); $('#login-msg').textContent = ''; $('#token').value = '';
+      $('#login-cancel').onclick = () => { dlg.close(); done(false); };
+      $('#login-go').onclick = async () => {
+        const t = $('#token').value.trim(); if (!t) return;
+        $('#login-msg').textContent = 'Checking…';
+        const old = token; token = t;
+        try {
+          const u = await gh('/user');
+          await gh(`/repos/${REPO}`);
+          try { localStorage.setItem('rany-editor-token', t); } catch {}
+          dlg.close();
+          if (!dirty) { location.reload(); return; }
+          showSignedIn(u.login); done(true);
+        } catch (e) { token = old; $('#login-msg').textContent = 'GitHub didn’t accept that key. Check it was copied in full and hasn’t expired.'; }
+      };
+      dlg.showModal();
+    });
+  }
+  function showSignedIn(login) {
+    $('#signin').hidden = false; $('#signin').classList.remove('primary');
+    $('#signin').textContent = 'Sign out';
+    $('#signin').onclick = () => { if (dirty && !confirm('Sign out and lose unpublished changes?')) return; try { localStorage.removeItem('rany-editor-token'); } catch {} dirty = false; location.reload(); };
+    setStatus(`Signed in${login ? ' as ' + login : ''} · editing the latest version`, true);
+  }
+  async function publish() {
+    if (!token && !(await signIn())) return;
+    const btn = $('#save'); btn.disabled = true; setStatus('Publishing…');
+    try {
+      await fillColours();
+      const cur = await gh(`/repos/${REPO}/contents/data/site.js?ref=${BRANCH}&t=${Date.now()}`);
+      if (loadedSha && cur.sha !== loadedSha && !confirm('Your site content was changed on GitHub after you opened the editor (maybe from another device). Publishing will replace that with what you see here. Continue?')) { setStatus('Not published.'); btn.disabled = false; return; }
+      if (!originalText) originalText = fromB64(cur.content);
+      const text = buildFile(originalText);
+      const files = [['data/site.js', new Blob([text], { type: 'text/plain' })], ...pending];
+      for (let attempt = 0; ; attempt++) {
+        const ref = await gh(`/repos/${REPO}/git/ref/heads/${BRANCH}`);
+        const base = await gh(`/repos/${REPO}/git/commits/${ref.object.sha}`);
+        const tree = [];
+        for (const [i, [path, blob]] of files.entries()) {
+          setStatus(`Publishing… uploading ${i + 1} of ${files.length}`);
+          const b = await gh(`/repos/${REPO}/git/blobs`, { method: 'POST', body: JSON.stringify({ content: await toB64(blob), encoding: 'base64' }) });
+          tree.push({ path, mode: '100644', type: 'blob', sha: b.sha });
+        }
+        const t = await gh(`/repos/${REPO}/git/trees`, { method: 'POST', body: JSON.stringify({ base_tree: base.tree.sha, tree }) });
+        const extra = files.length - 1;
+        const c = await gh(`/repos/${REPO}/git/commits`, { method: 'POST', body: JSON.stringify({ message: 'Update site from the editor' + (extra ? ` (+${extra} new file${extra > 1 ? 's' : ''})` : ''), tree: t.sha, parents: [ref.object.sha] }) });
+        try { await gh(`/repos/${REPO}/git/refs/heads/${BRANCH}`, { method: 'PATCH', body: JSON.stringify({ sha: c.sha, force: false }) }); break; }
+        catch (e) { if (e.status !== 422 || attempt >= 2) throw e; } // GitHub moved on meanwhile: try again on top of it
+      }
+      originalText = text; pending.clear();
+      loadedSha = (await gh(`/repos/${REPO}/contents/data/site.js?ref=${BRANCH}&t=${Date.now()}`)).sha;
+      dirty = false; setStatus('Published. Your site updates in about a minute.', true);
+    } catch (e) {
+      btn.disabled = false;
+      setStatus([401, 403, 404].includes(e.status) ? 'GitHub refused the change: check your access key has Contents › Read and write on rany-bechara-portfolio.' : 'Could not publish: ' + e.message);
+    }
+  }
+  async function setupOnline() {
+    $('#connect').hidden = true;
+    $('#save').textContent = 'Publish';
+    if (!token) { $('#signin').hidden = false; $('#signin').onclick = () => signIn(); setStatus('Sign in to publish your changes'); return; }
+    try { const u = await gh('/user'); showSignedIn(u.login); }
+    catch { $('#signin').hidden = false; $('#signin').onclick = () => signIn(); setStatus('Your access key no longer works (expired?). Sign in again.'); }
+  }
+
   render();
-}
+  if (ONLINE) setupOnline();
+})();
 </script>
 </body>
 </html>
