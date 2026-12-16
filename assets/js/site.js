@@ -3,6 +3,8 @@
   const S = window.SITE;
   const $ = (sel, el = document) => el.querySelector(sel);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  // The address is kept in two halves so spam bots reading the page can't pick it up
+  if (!S.email && S.emailUser) S.email = S.emailUser + '@' + S.emailDomain;
   const visible = S.projects.filter((p) => !p.hidden);
   const url = (p) => 'work/' + encodeURIComponent(p.slug) + '.html';
 
@@ -278,5 +280,13 @@
         </aside>
       </div>
       <footer class="p-foot"><span>${esc(C.printNote || '')}</span><span>Reel &amp; portfolio at rany.co</span></footer>`;
+  }
+
+  // Visitor statistics (GoatCounter: no cookies). Only counts on the real site, not previews.
+  if (S.goatcounter && /(^|\.)rany\.co$/.test(location.hostname)) {
+    const g = document.createElement('script');
+    g.async = true; g.src = 'https://gc.zgo.at/count.js';
+    g.dataset.goatcounter = `https://${S.goatcounter}.goatcounter.com/count`;
+    document.head.appendChild(g);
   }
 })();

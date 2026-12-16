@@ -78,7 +78,9 @@ window.SITE = {
       }
     ]
   },
-  "email": "rany.bechara@gmail.com",
+  "emailUser": "rany.bechara",
+  "emailDomain": "gmail.com",
+  "goatcounter": "",
   "skillshare": "https://www.skillshare.com/en/user/ranybechara",
   "social": [
     {
