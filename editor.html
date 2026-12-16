@@ -68,6 +68,13 @@
   .shot .row { display: flex; flex-wrap: wrap; gap: 6px; }
   .shot button, .ctrl button { padding: 6px 12px; min-height: 36px; font-size: 13px; font-weight: 500; }
   .summary-line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center; }
+  #gate { display: none; min-height: calc(100vh - 80px); align-items: center; justify-content: center; padding: 28px; }
+  .gate-box { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; max-width: 380px; }
+  .gate-box h2 { margin: 0; }
+  .gate-box .back { color: var(--muted); text-decoration: none; margin-top: 8px; }
+  body.locked #gate { display: flex; }
+  #gate-msg:empty { display: none; }
+  body.locked header .actions, body.locked .tabs, body.locked main { display: none !important; }
   .steps { padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
   .steps a { color: #fff; }
   #login { width: min(640px, 94vw); }
@@ -110,6 +117,7 @@
 </style>
 </head>
 <body>
+<script>if (location.protocol !== 'file:') document.body.classList.add('locked');</script>
 <header>
   <h1>Site editor</h1>
   <div class="actions">
@@ -120,6 +128,15 @@
     <a href="index.html" target="_blank"><button type="button">View site ↗</button></a>
   </div>
 </header>
+<section id="gate" aria-labelledby="gate-h">
+  <div class="gate-box">
+    <h2 id="gate-h">Private page</h2>
+    <p class="note">This is the editor for rany.co. Sign in to continue.</p>
+    <p class="note" id="gate-msg"></p>
+    <button id="gate-signin" class="primary" type="button">Sign in</button>
+    <a class="note back" href="/">← Back to rany.co</a>
+  </div>
+</section>
 <nav class="tabs" role="tablist" aria-label="Editor sections">
   <button type="button" role="tab" aria-selected="true" data-tab="home">Home page projects</button>
   <button type="button" role="tab" aria-selected="false" data-tab="video">Homepage video</button>
@@ -817,9 +834,10 @@
   async function setupOnline() {
     $('#connect').hidden = true;
     $('#save').textContent = 'Publish';
-    if (!token) { $('#signin').hidden = false; $('#signin').onclick = () => signIn(); setStatus('Sign in to publish your changes'); return; }
-    try { const u = await gh('/user'); showSignedIn(u.login); }
-    catch { $('#signin').hidden = false; $('#signin').onclick = () => signIn(); setStatus('Your access key no longer works (expired?). Sign in again.'); }
+    $('#gate-signin').onclick = () => signIn();
+    if (!token) return;
+    try { const u = await gh('/user'); document.body.classList.remove('locked'); showSignedIn(u.login); }
+    catch { try { localStorage.removeItem('rany-editor-token'); } catch {} token = ''; $('#gate-msg').textContent = 'Your access key no longer works (it may have expired). Sign in again with a new one.'; }
   }
 
   render();
