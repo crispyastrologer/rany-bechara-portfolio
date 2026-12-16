@@ -68,6 +68,44 @@
   .shot .row { display: flex; flex-wrap: wrap; gap: 6px; }
   .shot button, .ctrl button { padding: 6px 12px; min-height: 36px; font-size: 13px; font-weight: 500; }
   .summary-line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center; }
+  .steps { padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+  .steps a { color: #fff; }
+  #login { width: min(640px, 94vw); }
+  #login .f { margin: 14px 0 6px; }
+  .mono { font-family: "JetBrains Mono", monospace; font-size: 13px; }
+  .rows { display: flex; flex-direction: column; gap: 12px; }
+  .crow { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 16px; align-items: center; background: var(--panel); border: 1px solid var(--line); padding: 12px; }
+  .crow .poster { width: 72px; aspect-ratio: 2 / 3; padding: 0; border-radius: 4px; overflow: hidden; background: #000; min-height: 0; }
+  .crow .poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px 14px; }
+  .fields .full { grid-column: 1 / -1; }
+  .f { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+  .f input, .f textarea, .f select { font: inherit; font-size: 14px; color: var(--ink); background: #0f1113; border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; width: 100%; }
+  .f textarea { min-height: 84px; resize: vertical; line-height: 1.5; }
+  .f input:focus, .f textarea:focus, .f select:focus { outline: none; border-color: #fff; }
+  .f .hint { font-size: 12px; color: var(--muted); }
+  .check { display: flex; gap: 10px; align-items: center; font-size: 14px; color: var(--ink); cursor: pointer; }
+  .check input { width: 18px; height: 18px; }
+  .mini { display: flex; flex-wrap: wrap; gap: 6px; }
+  .mini button, button.small { padding: 6px 12px; min-height: 36px; font-size: 13px; font-weight: 500; }
+  button.danger { color: #FF8A80; }
+  button.wide { width: 100%; }
+  .split { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 28px; align-items: start; }
+  .split aside { position: sticky; top: 140px; display: flex; flex-direction: column; gap: 12px; }
+  .plist { display: flex; flex-direction: column; max-height: 70vh; overflow: auto; border: 1px solid var(--line); }
+  .plist button { text-align: left; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; font-weight: 500; padding: 10px 14px; min-height: 0; display: flex; justify-content: space-between; gap: 8px; }
+  .plist button.on { background: var(--panel); color: #fff; }
+  .plist .tag { font-size: 11px; color: var(--muted); font-weight: 500; white-space: nowrap; }
+  .form { display: flex; flex-direction: column; gap: 28px; }
+  .block { display: flex; flex-direction: column; gap: 14px; padding: 20px; background: var(--panel); border: 1px solid var(--line); }
+  .block h3 { margin: 0; font-size: 18px; }
+  .block .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+  .item2 { display: flex; flex-direction: column; gap: 10px; padding: 14px; border: 1px solid var(--line); background: #121417; }
+  .media { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+  .mcard { display: flex; flex-direction: column; gap: 8px; background: #121417; border: 1px solid var(--line); padding: 8px; }
+  .mcard .thumb { aspect-ratio: 4 / 3; background: #000; overflow: hidden; }
+  .mcard img, .mcard video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  @media (max-width: 860px) { .split { grid-template-columns: 1fr; } .split aside { position: static; } }
   @media (max-width: 760px) { .shot { grid-template-columns: 34px minmax(0, 1fr); } .shot video { display: none; } }
 </style>
 </head>
@@ -75,8 +113,9 @@
 <header>
   <h1>Site editor</h1>
   <div class="actions">
-    <span id="status">Not connected to your site folder yet</span>
+    <span id="status">Loading…</span>
     <button id="connect" class="primary" type="button">Open my site folder</button>
+    <button id="signin" class="primary" type="button" hidden>Sign in</button>
     <button id="save" type="button" disabled>Save changes</button>
     <a href="index.html" target="_blank"><button type="button">View site ↗</button></a>
   </div>
@@ -84,20 +123,23 @@
 <nav class="tabs" role="tablist" aria-label="Editor sections">
   <button type="button" role="tab" aria-selected="true" data-tab="home">Home page projects</button>
   <button type="button" role="tab" aria-selected="false" data-tab="video">Homepage video</button>
+  <button type="button" role="tab" aria-selected="false" data-tab="credits">Film &amp; TV</button>
+  <button type="button" role="tab" aria-selected="false" data-tab="projects">Projects</button>
+  <button type="button" role="tab" aria-selected="false" data-tab="cv">CV</button>
 </nav>
 
 <main id="tab-home">
-  <p class="help">Drag projects into <b>On the home page</b> and drag to reorder them. Number 1 is the big card. Click a title or label to rename it, and use <b>Change picture</b> to pick the card's image or clip. When you're done, press <b>Save changes</b>, then refresh the site to see it.</p>
+  <p class="help">The home page shows three projects: drag them into <b>On the home page</b> and drag to reorder. Number 1 is the wide card, 2 and 3 sit under it, and a “+ more projects” card is added after them automatically. Click a title or label to rename it, and use <b>Change picture</b> to pick the card's image or clip. When you're done, press <b>Save changes</b>, then refresh the site to see it.</p>
 
   <section>
     <h2>On the home page</h2>
-    <p class="label">1 is the large card · 2 and 3 sit beside it · the rest follow</p>
+    <p class="label">3 places · 1 is the wide card · 2 and 3 sit under it · adding a 4th moves the last one out</p>
     <div id="featured" class="zone" data-zone="featured"></div>
   </section>
 
   <section>
     <h2>All other projects</h2>
-    <p class="label">Shown only on the All projects page</p>
+    <p class="label">On the All projects page and counted in “+ more projects”</p>
     <div id="others" class="zone" data-zone="others"></div>
   </section>
 </main>
@@ -125,6 +167,44 @@
   </section>
 </main>
 
+
+<main id="tab-credits" hidden>
+  <p class="help">Your Film &amp; TV credits, newest first. Edit any field, use the arrows to reorder, and click a poster to change it. <b>Add a credit</b> puts a new one at the top. Posters you upload are saved into <span class="mono">assets/img/posters/</span>.</p>
+  <div class="summary-line"><h2>Film &amp; TV credits</h2><button type="button" class="primary" id="add-credit">Add a credit</button></div>
+  <div id="credit-rows" class="rows"></div>
+</main>
+
+<main id="tab-projects" hidden>
+  <p class="help">Pick a project on the left to edit its text and pictures. New pictures and videos are copied into the project's own folder (<span class="mono">assets/media/&lt;project&gt;/</span>), so open your site folder first. Videos get a still frame made for them automatically.</p>
+  <div class="split">
+    <aside>
+      <button type="button" class="primary wide" id="new-project">New project</button>
+      <div id="project-list" class="plist"></div>
+    </aside>
+    <section id="project-form" class="form"></section>
+  </div>
+</main>
+
+<main id="tab-cv" hidden>
+  <p class="help">Everything on your CV page and in the one-page PDF. The PDF is rebuilt automatically on GitHub after you publish, so it always matches.</p>
+  <div id="cv-form" class="form"></div>
+</main>
+
+<dialog id="login">
+  <h2>Sign in to publish</h2>
+  <p class="note">The editor publishes straight to your website's GitHub repository, so it needs a GitHub access key. You only do this once on each device; the key is kept in this browser only.</p>
+  <ol class="note steps">
+    <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub › New fine-grained access key</a> (sign in to GitHub if asked).</li>
+    <li>Name it “rany.co editor” and pick an expiry (a year is fine).</li>
+    <li>Under <b>Repository access</b> choose <b>Only select repositories</b> › <b>rany-bechara-portfolio</b>.</li>
+    <li>Under <b>Permissions › Repository permissions</b> set <b>Contents</b> to <b>Read and write</b>.</li>
+    <li>Press <b>Generate token</b>, copy it, and paste it here.</li>
+  </ol>
+  <label class="f">Access key<input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label>
+  <p class="note" id="login-msg"></p>
+  <div class="actions"><button id="login-go" class="primary" type="button">Sign in</button><button id="login-cancel" type="button">Cancel</button></div>
+</dialog>
+
 <dialog id="picker">
   <h2 id="pick-title">Choose a picture</h2>
   <p class="note" id="pick-note"></p>
@@ -135,7 +215,26 @@
 
 <script src="data/site.js"></script>
 <script>
-{
+(async () => {
+  // Online (rany.co/editor): content comes straight from GitHub and Publish commits to it.
+  // Opened from the PC (file://): content comes from the site folder and Save writes into it.
+  const ONLINE = location.protocol !== 'file:';
+  const REPO = 'crispyastrologer/rany-bechara-portfolio', BRANCH = 'master', API = 'https://api.github.com';
+  let token = (() => { try { return localStorage.getItem('rany-editor-token') || ''; } catch { return ''; } })();
+  let originalText = null, loadedSha = null;
+  const gh = async (path, opts = {}) => {
+    const r = await fetch(API + path, { ...opts, headers: { Accept: 'application/vnd.github+json', ...(token ? { Authorization: 'Bearer ' + token } : {}), ...(opts.body ? { 'Content-Type': 'application/json' } : {}) } });
+    if (!r.ok) { const e = new Error((await r.json().catch(() => ({}))).message || r.statusText); e.status = r.status; throw e; }
+    return r.status === 204 ? null : r.json();
+  };
+  const fromB64 = (b) => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g, '')), (c) => c.charCodeAt(0)));
+  const toB64 = (blob) => new Promise((res) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(',')[1] || ''); fr.readAsDataURL(blob); });
+  async function loadLatest() {
+    const f = await gh(`/repos/${REPO}/contents/data/site.js?ref=${BRANCH}&t=${Date.now()}`);
+    originalText = fromB64(f.content); loadedSha = f.sha;
+    const w = {}; new Function('window', originalText)(w); window.SITE = w.SITE;
+  }
+  if (ONLINE && token) { try { await loadLatest(); } catch (e) { console.warn('Could not load the latest content', e); } }
   const S = window.SITE;
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -144,14 +243,20 @@
   // Working order: featured first (by number), then the rest in file order.
   let featured = S.projects.filter((p) => p.featured).sort((a, b) => a.featured - b.featured);
   let others = S.projects.filter((p) => !p.featured);
+  // The home page shows three projects: a 4th pushes the last one back to the list
+  const cap3 = () => { while (featured.length > 3) others.unshift(featured.pop()); };
+  cap3();
 
   const coverOf = (p) => p.cover || (p.media.find((m) => m.img || m.video) || {}).img || (p.media.find((m) => m.video) || {}).video || '';
+  // Files added in the editor wait here until they're published (online) or saved (folder)
+  const pending = new Map(), urls = new Map();
+  const srcOf = (p) => { if (!p || !pending.has(p)) return p; if (!urls.has(p)) urls.set(p, URL.createObjectURL(pending.get(p))); return urls.get(p); };
   const visual = (src) => /\.mp4$/.test(src)
-    ? `<video src="${esc(src)}" poster="${esc(src.replace(/\.mp4$/, '.jpg'))}" muted loop playsinline preload="none" onmouseenter="this.play()" onmouseleave="this.pause()"></video>`
-    : `<img src="${esc(src)}" alt="" loading="lazy">`;
+    ? `<video src="${esc(srcOf(src))}" poster="${esc(srcOf(src.replace(/\.mp4$/, '.jpg')))}" muted loop playsinline preload="none" onmouseenter="this.play()" onmouseleave="this.pause()"></video>`
+    : `<img src="${esc(srcOf(src))}" alt="" loading="lazy">`;
 
   function itemHTML(p, i, zone) {
-    const badge = zone === 'featured' ? `<span class="badge">${i + 1}${i === 0 ? ' · big' : ''}</span>` : '';
+    const badge = zone === 'featured' ? `<span class="badge">${i + 1}${i === 0 ? ' · wide' : ''}</span>` : '';
     return `<div class="item" draggable="true" data-slug="${esc(p.slug)}">
       <div class="thumb${p.coverFit === 'contain' ? ' fit' : ''}">${visual(coverOf(p))}${badge}</div>
       <div class="body">
@@ -169,7 +274,7 @@
     $('#others').innerHTML = others.map((p, i) => itemHTML(p, i, 'others')).join('');
   }
 
-  function changed() { dirty = true; $('#save').disabled = false; setStatus('Unsaved changes'); }
+  function changed() { dirty = true; $('#save').disabled = false; setStatus('Unsaved changes'); if (typeof drawProjectList === 'function' && $('#project-list')) drawProjectList(); }
   function setStatus(t, ok) { const s = $('#status'); s.textContent = t; s.className = ok ? 'ok' : ''; }
   const find = (slug) => S.projects.find((p) => p.slug === slug);
 
@@ -192,7 +297,7 @@
         at = list.indexOf(find(target.dataset.slug)) + (e.clientX > r.left + r.width / 2 ? 1 : 0);
       }
       list.splice(at, 0, p);
-      changed(); render();
+      cap3(); changed(); render();
     });
   });
 
@@ -210,7 +315,7 @@
     if (b.dataset.act === 'move') {
       if (featured.includes(p)) { featured = featured.filter((x) => x !== p); others.unshift(p); }
       else { others = others.filter((x) => x !== p); featured.push(p); }
-      changed(); render();
+      cap3(); changed(); render();
     } else openPicker(p);
   });
 
@@ -218,17 +323,16 @@
   async function openPicker(p) {
     let files = p.media.map((m) => m.img || m.video).filter(Boolean);
     let note = 'Showing the pictures this project uses.';
-    if (dir) {
+    if (ONLINE || dir) {
       try {
-        let d = await dir.getDirectoryHandle('assets');
-        d = await (await d.getDirectoryHandle('media')).getDirectoryHandle(p.slug);
-        const names = [];
-        for await (const [name, h] of d.entries()) if (h.kind === 'file' && /\.(jpe?g|png|webp|gif|mp4)$/i.test(name)) names.push(name);
+        const names = (await listNames(['assets', 'media', p.slug])).filter((n) => /\.(jpe?g|png|webp|gif|mp4)$/i.test(n));
+        if (!names.length) throw new Error('empty');
         const mp4 = new Set(names.filter((n) => /\.mp4$/i.test(n)).map((n) => n.replace(/\.mp4$/i, '')));
         files = names.filter((n) => !(/\.jpe?g$/i.test(n) && mp4.has(n.replace(/\.jpe?g$/i, '')))).sort().map((n) => `assets/media/${p.slug}/${n}`);
         note = `Everything in assets/media/${p.slug}/. To add a new picture, copy it into that folder and open this again.`;
       } catch { note = `No media folder found for this project yet (assets/media/${p.slug}/).`; }
     } else note += ' Open your site folder to see every file in the project\'s media folder, including new ones you add.';
+    if (ONLINE) note = `Everything in this project's folder. To add new pictures, use the Projects tab.`;
     const cur = coverOf(p);
     $('#pick-title').textContent = `Picture for “${p.title}”`;
     $('#pick-note').textContent = note;
@@ -278,7 +382,8 @@
     catch (err) { if (err.name !== 'AbortError') setStatus('That folder has no data/site.js inside. Pick the “site” folder.'); return false; }
   }
   $('#connect').onclick = connect;
-  if (!canPick) { $('#connect').textContent = 'Use Chrome or Edge to save'; $('#connect').disabled = true; setStatus('This browser can’t save into folders. Save will download site.js instead.'); }
+  if (!ONLINE) setStatus('Not connected to your site folder yet');
+  if (ONLINE) {} else if (!canPick) { $('#connect').textContent = 'Use Chrome or Edge to save'; $('#connect').disabled = true; setStatus('This browser can’t save into folders. Save will download site.js instead.'); }
   else recall().then(async (prev) => { if (prev && (await prev.queryPermission({ mode: 'readwrite' })) === 'granted') useFolder(prev).catch(() => {}); else if (prev) setStatus(`Last used “${prev.name}”. Press Save or Open to reconnect.`); });
 
   // Uncropped pictures: remember their edge colour so the site can fill around them
@@ -293,7 +398,7 @@
         res('#' + [d[0], d[1], d[2]].map((v) => v.toString(16).padStart(2, '0')).join('').toUpperCase());
       } catch { res(null); } };
       img.onerror = () => res(null);
-      img.src = src.replace(/\.mp4$/i, '.jpg');
+      img.src = srcOf(src.replace(/\.mp4$/i, '.jpg'));
     });
   }
   async function fillColours() {
@@ -303,6 +408,7 @@
     }
   }
   $('#save').onclick = async () => {
+    if (ONLINE) return publish();
     await fillColours();
     try {
       if (!dir && canPick) {
@@ -328,8 +434,7 @@
   // ---------- Tabs ----------
   document.querySelectorAll('.tabs button').forEach((b) => b.addEventListener('click', () => {
     document.querySelectorAll('.tabs button').forEach((x) => x.setAttribute('aria-selected', x === b));
-    $('#tab-home').hidden = b.dataset.tab !== 'home';
-    $('#tab-video').hidden = b.dataset.tab !== 'video';
+    ['home', 'video', 'credits', 'projects', 'cv'].forEach((t) => { $('#tab-' + t).hidden = b.dataset.tab !== t; });
     if (b.dataset.tab !== 'video') reel.pause();
   }));
 
@@ -417,8 +522,309 @@
   });
   drawShots();
 
+  // ================= Shared helpers for the content tabs =================
+  const el = (tag, props = {}, ...kids) => {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(props)) {
+      if (k === 'class') n.className = v; else if (k === 'text') n.textContent = v;
+      else if (k.startsWith('on')) n.addEventListener(k.slice(2), v); else if (v !== undefined && v !== null && v !== false) n.setAttribute(k, v === true ? '' : v);
+    }
+    kids.flat().forEach((c) => c != null && n.append(c));
+    return n;
+  };
+  // A labelled input bound to obj[key]. kind: text | number | textarea | lines | select:<a,b>
+  function field(obj, key, label, kind = 'text', opts = {}) {
+    let input;
+    const get = () => obj[key];
+    if (kind === 'textarea' || kind === 'lines' || kind === 'paras') {
+      const v = kind === 'lines' ? (get() || []).join('\n') : kind === 'paras' ? (get() || []).join('\n\n') : (get() ?? '');
+      input = el('textarea', { rows: opts.rows || (kind === 'textarea' ? 3 : 4) }); input.value = v;
+    } else if (kind.startsWith('select:')) {
+      input = el('select', {}, kind.slice(7).split(',').map((o) => el('option', { value: o, text: o })));
+      input.value = get() ?? '';
+    } else { input = el('input', { type: kind === 'number' ? 'number' : 'text' }); input.value = get() ?? ''; }
+    if (opts.placeholder) input.placeholder = opts.placeholder;
+    input.addEventListener('input', () => {
+      let v = input.value;
+      if (kind === 'number') v = v === '' ? '' : +v;
+      if (kind === 'lines') v = v.split('\n').map((x) => x.trim()).filter(Boolean);
+      if (kind === 'paras') v = v.split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean);
+      if ((kind === 'lines' || kind === 'paras') && opts.optional && !v.length) delete obj[key];
+      else if (opts.optional && v === '') delete obj[key]; else obj[key] = v;
+      changed(); opts.after && opts.after();
+    });
+    return el('label', { class: 'f' + (opts.full ? ' full' : '') }, label, input, opts.hint ? el('span', { class: 'hint', text: opts.hint }) : null);
+  }
+  function checkbox(obj, key, label, after) {
+    const c = el('input', { type: 'checkbox' }); c.checked = !!obj[key];
+    c.addEventListener('change', () => { if (c.checked) obj[key] = true; else delete obj[key]; changed(); after && after(); });
+    return el('label', { class: 'check' }, c, label);
+  }
+  // Up / down / remove buttons for one entry of a list
+  function listButtons(arr, i, redraw, what = 'item') {
+    const mv = (d) => { const j = i + d; if (j < 0 || j >= arr.length) return; arr.splice(j, 0, arr.splice(i, 1)[0]); changed(); redraw(); };
+    return el('div', { class: 'mini' },
+      el('button', { type: 'button', 'aria-label': 'Move up', text: '↑', onclick: () => mv(-1) }),
+      el('button', { type: 'button', 'aria-label': 'Move down', text: '↓', onclick: () => mv(1) }),
+      el('button', { type: 'button', class: 'danger', text: 'Remove', onclick: () => { if (confirm(`Remove this ${what}?`)) { arr.splice(i, 1); changed(); redraw(); } } }));
+  }
+  const slugify = (t) => String(t).toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'item';
+
+  // Copy a file from the computer into the site folder; returns its path in the site
+  async function listNames(parts) {
+    const path = parts.join('/');
+    const names = new Set([...pending.keys()].filter((k) => k.startsWith(path + '/') && !k.slice(path.length + 1).includes('/')).map((k) => k.split('/').pop()));
+    if (ONLINE) { try { (await gh(`/repos/${REPO}/contents/${path}?ref=${BRANCH}`)).forEach((f) => f.type === 'file' && names.add(f.name)); } catch {} }
+    else if (dir) { try { let d = dir; for (const x of parts) d = await d.getDirectoryHandle(x); for await (const [n, h] of d.entries()) if (h.kind === 'file') names.add(n); } catch {} }
+    return [...names];
+  }
+  async function needFolder() {
+    if (ONLINE) return token ? true : signIn();
+    if (dir) return true;
+    if (!canPick) { alert('Adding files needs Chrome or Edge.'); return false; }
+    setStatus('Pick your “site” folder so new files can be copied into it…');
+    return connect();
+  }
+  async function folderAt(parts) { let d = dir; for (const p of parts) d = await d.getDirectoryHandle(p, { create: true }); return d; }
+  async function freeName(parts, name) {
+    const taken = new Set(await listNames(parts));
+    const dot = name.lastIndexOf('.'); const base = dot > 0 ? name.slice(0, dot) : name; const ext = dot > 0 ? name.slice(dot) : '';
+    for (let n = 0; ; n++) { const tryName = n ? `${base}-${n + 1}${ext}` : name; if (!taken.has(tryName)) return tryName; }
+  }
+  async function saveInto(parts, name, blob) {
+    if (ONLINE) { const path = [...parts, name].join('/'); pending.set(path, blob); return path; }
+    const d = await folderAt(parts);
+    const fh = await d.getFileHandle(name, { create: true });
+    const w = await fh.createWritable(); await w.write(blob); await w.close();
+    return [...parts, name].join('/');
+  }
+  // A still frame for a video, so the site can show it before the video loads
+  function stillFrame(file) {
+    return new Promise((res) => {
+      const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto';
+      const url = URL.createObjectURL(file); v.src = url;
+      v.addEventListener('loadeddata', () => { v.currentTime = Math.min(0.1, (v.duration || 1) / 2); }, { once: true });
+      v.addEventListener('seeked', () => {
+        const c = document.createElement('canvas'); c.width = v.videoWidth; c.height = v.videoHeight;
+        c.getContext('2d').drawImage(v, 0, 0); c.toBlob((b) => { URL.revokeObjectURL(url); res(b); }, 'image/jpeg', 0.85);
+      }, { once: true });
+      v.addEventListener('error', () => res(null), { once: true });
+    });
+  }
+  function chooseFiles(accept, multiple = false) {
+    return new Promise((res) => { const i = el('input', { type: 'file', accept, multiple }); i.addEventListener('change', () => res([...i.files])); i.click(); });
+  }
+  const safeName = (n) => { const dot = n.lastIndexOf('.'); return slugify(dot > 0 ? n.slice(0, dot) : n) + (dot > 0 ? n.slice(dot).toLowerCase() : ''); };
+  const media = (src, cls = '') => /\.mp4$/i.test(src)
+    ? el('video', { src: srcOf(src), poster: srcOf(src.replace(/\.mp4$/i, '.jpg')), muted: true, loop: true, playsinline: true, preload: 'none', class: cls, onmouseenter: (e) => e.target.play(), onmouseleave: (e) => e.target.pause() })
+    : el('img', { src: srcOf(src), alt: '', loading: 'lazy', class: cls });
+
+  // ================= Film & TV tab =================
+  function drawCredits() {
+    const box = $('#credit-rows'); box.replaceChildren();
+    S.credits.forEach((c, i) => {
+      const redraw = drawCredits;
+      const pbtn = el('button', { type: 'button', class: 'poster', title: 'Change poster', onclick: async () => {
+        if (!(await needFolder())) return;
+        const [f] = await chooseFiles('image/*'); if (!f) return;
+        const name = await freeName(['assets', 'img', 'posters'], slugify(c.title || 'poster') + (f.name.match(/\.\w+$/) || ['.jpg'])[0].toLowerCase());
+        c.poster = await saveInto(['assets', 'img', 'posters'], name, f); changed(); redraw();
+      } }, c.poster ? el('img', { src: srcOf(c.poster), alt: '' }) : el('span', { class: 'note', text: 'Add poster' }));
+      box.append(el('div', { class: 'crow' }, pbtn,
+        el('div', { class: 'fields' },
+          field(c, 'title', 'Title'), field(c, 'type', 'Type', 'select:Film,Series,Short,Game,Ad'), field(c, 'year', 'Year', 'number'),
+          field(c, 'imdb', 'IMDb link', 'text', { optional: true, placeholder: 'https://www.imdb.com/title/…' })),
+        listButtons(S.credits, i, redraw, 'credit')));
+    });
+  }
+  $('#add-credit').onclick = () => { S.credits.unshift({ title: 'New title', type: 'Film', year: new Date().getFullYear(), poster: '' }); changed(); drawCredits(); };
+
+  // ================= Projects tab =================
+  let current = S.projects[0];
+  const kv = (o) => Object.entries(o || {}).map(([k, v]) => `${k}: ${v}`).join('\n');
+  const unkv = (t) => Object.fromEntries(t.split('\n').map((l) => l.split(/:(.*)/s)).filter((a) => a[0].trim() && a[1] !== undefined).map((a) => [a[0].trim(), a[1].trim()]));
+  function drawProjectList() {
+    $('#project-list').replaceChildren(...S.projects.map((p) => el('button', { type: 'button', class: p === current ? 'on' : '', onclick: () => { current = p; drawProjects(); } },
+      el('span', { text: p.title }), el('span', { class: 'tag', text: p.hidden ? 'hidden' : featured.includes(p) ? 'home ' + (featured.indexOf(p) + 1) : '' }))));
+  }
+  function drawProjects() {
+    drawProjectList();
+    const p = current, f = $('#project-form'); f.replaceChildren();
+    if (!p) return;
+    const relist = () => { drawProjectList(); render(); };
+    // text
+    const detailsBox = el('textarea', { rows: 4 }); detailsBox.value = kv(p.details);
+    detailsBox.addEventListener('input', () => { const d = unkv(detailsBox.value); if (Object.keys(d).length) p.details = d; else delete p.details; changed(); });
+    const linksBox = el('textarea', { rows: 3 }); linksBox.value = (p.links || []).map((l) => `${l.label} | ${l.url}`).join('\n');
+    linksBox.addEventListener('input', () => { const l = linksBox.value.split('\n').map((x) => x.split('|').map((y) => y.trim())).filter((a) => a[0] && a[1]).map(([label, url]) => ({ label, url })); if (l.length) p.links = l; else delete p.links; changed(); });
+    const tagsBox = el('input', { type: 'text' }); tagsBox.value = (p.tags || []).join(', ');
+    tagsBox.addEventListener('input', () => { p.tags = tagsBox.value.split(',').map((t) => t.trim()).filter(Boolean); changed(); });
+    f.append(el('div', { class: 'block' },
+      el('div', { class: 'head' }, el('h3', { text: 'Text' }), el('a', { href: `work/${p.slug}.html`, target: '_blank' }, el('button', { type: 'button', class: 'small', text: 'View page ↗' }))),
+      el('div', { class: 'fields' },
+        field(p, 'title', 'Title', 'text', { after: relist }), field(p, 'tool', 'Label on cards', 'text', { placeholder: 'e.g. Blender' }), field(p, 'year', 'Year', 'number'),
+        el('label', { class: 'f' }, 'Filters on the All projects page (comma separated)', tagsBox),
+        field(p, 'cardTitle', 'Shorter title for cards (optional)', 'text', { optional: true, after: relist }),
+        field(p, 'summary', 'Summary (first paragraph, also used when the link is shared)', 'textarea', { full: true }),
+        field(p, 'body', 'More text (leave an empty line between paragraphs)', 'paras', { full: true, optional: true, rows: 6 }),
+        el('label', { class: 'f full' }, 'Details shown beside the text, one per line as “Name: value”', detailsBox),
+        el('label', { class: 'f full' }, 'Links, one per line as “Label | https://…”', linksBox)),
+      checkbox(p, 'hidden', 'Hide this project from the site', relist)));
+    // media
+    const mbox = el('div', { class: 'media' });
+    const drawMedia = () => {
+      mbox.replaceChildren(...p.media.map((m, i) => {
+        const src = m.video || m.img;
+        const isCover = p.cover === src;
+        return el('div', { class: 'mcard' },
+          el('div', { class: 'thumb' }, m.youtube ? el('div', { class: 'note', text: 'YouTube video' }) : media(src)),
+          field(m, 'caption', 'Caption (optional)', 'text', { optional: true }),
+          el('div', { class: 'mini' },
+            el('button', { type: 'button', text: isCover ? '★ Cover' : 'Use as cover', disabled: isCover || !src, onclick: () => { p.cover = src; changed(); drawMedia(); render(); } })),
+          listButtons(p.media, i, drawMedia, 'picture'));
+      }));
+    };
+    drawMedia();
+    f.append(el('div', { class: 'block' },
+      el('div', { class: 'head' }, el('h3', { text: 'Pictures and videos' }),
+        el('button', { type: 'button', class: 'primary small', text: 'Add pictures or videos', onclick: async () => {
+          if (!(await needFolder())) return;
+          const files = await chooseFiles('image/*,video/mp4', true);
+          for (const file of files) {
+            const parts = ['assets', 'media', p.slug];
+            const name = await freeName(parts, safeName(file.name));
+            const path = await saveInto(parts, name, file);
+            if (/\.mp4$/i.test(name)) {
+              const still = await stillFrame(file);
+              const poster = still ? await saveInto(parts, name.replace(/\.mp4$/i, '.jpg'), still) : undefined;
+              p.media.push(poster ? { video: path, poster } : { video: path });
+            } else p.media.push({ img: path });
+            if (!p.cover) p.cover = path;
+          }
+          if (files.length) { changed(); drawMedia(); render(); setStatus(`Copied ${files.length} file${files.length > 1 ? 's' : ''} into ${'assets/media/' + p.slug}. Press Save changes.`); }
+        } })),
+      el('p', { class: 'note', text: 'They appear on the project page in this order: use the arrows to move them. The cover is the picture used on cards. Removing an item here leaves its file in the folder.' }),
+      mbox));
+    f.append(el('div', { class: 'block' }, el('h3', { text: 'Delete project' }),
+      el('p', { class: 'note', text: 'Removes it from the site. Its files stay in the folder. To keep it but not show it, use “Hide this project” above instead.' }),
+      el('div', { class: 'mini' }, el('button', { type: 'button', class: 'danger', text: `Delete “${p.title}”`, onclick: () => {
+        if (!confirm(`Delete “${p.title}” from the site?`)) return;
+        S.projects.splice(S.projects.indexOf(p), 1); featured = featured.filter((x) => x !== p); others = others.filter((x) => x !== p);
+        current = S.projects[0]; changed(); drawProjects(); render();
+      } }))));
+  }
+  $('#new-project').onclick = () => {
+    const title = prompt('Name of the new project?'); if (!title) return;
+    let slug = slugify(title); while (S.projects.some((p) => p.slug === slug)) slug += '-2';
+    const p = { slug, title, tool: 'Blender', tags: ['Blender'], year: new Date().getFullYear(), summary: '', cover: '', media: [] };
+    S.projects.push(p); others.push(p); current = p; changed(); drawProjects(); render();
+  };
+
+  // ================= CV tab =================
+  function drawCV() {
+    const C = S.cv, f = $('#cv-form'); f.replaceChildren();
+    const sec = (title, note, ...kids) => el('div', { class: 'block' }, el('div', { class: 'head' }, el('h3', { text: title })), note ? el('p', { class: 'note', text: note }) : null, ...kids);
+    const list = (arr, what, make, draw, blank) => [
+      ...arr.map((x, i) => el('div', { class: 'item2' }, make(x), listButtons(arr, i, draw, what))),
+      el('div', { class: 'mini' }, el('button', { type: 'button', class: 'small', text: `Add ${what}`, onclick: () => { arr.unshift(blank()); changed(); draw(); } }))];
+    f.append(
+      sec('About you', null, el('div', { class: 'fields' },
+        field(C, 'title', 'Job title (CV page)'), field(C, 'printTitle', 'Job title (PDF)'), field(C, 'location', 'Location'),
+        field(C, 'bio', 'Bio (CV page and PDF)', 'textarea', { full: true, rows: 4 }),
+        field(C, 'printNote', 'Line at the bottom', 'text', { full: true }))),
+      sec('Experience', 'Newest first. Roles marked “Early role” show as one line on the PDF (the CV page always shows everything). “Shorter points for the PDF” is optional, for when a role needs fewer lines there.',
+        ...list(C.jobs, 'role', (j) => el('div', { class: 'fields' },
+          field(j, 'role', 'Role'), field(j, 'org', 'Studio or company'), field(j, 'start', 'From', 'text', { placeholder: 'Jan 2024' }), field(j, 'end', 'To', 'text', { placeholder: 'Present' }),
+          field(j, 'points', 'What you did, one point per line', 'lines', { full: true }),
+          field(j, 'printPoints', 'Shorter points for the PDF (optional), one per line', 'lines', { full: true, optional: true, rows: 2 }),
+          el('div', { class: 'full' }, checkbox(j, 'early', 'Early role (one line on the PDF)'))), drawCV,
+          () => ({ start: '', end: 'Present', role: 'New role', org: '', points: [] }))),
+      sec('Education', null, ...list(C.education, 'degree', (e) => el('div', { class: 'fields' },
+          field(e, 'degree', 'Degree'), field(e, 'school', 'School'), field(e, 'start', 'From'), field(e, 'end', 'To'),
+          field(e, 'note', 'Description (CV page)', 'textarea', { full: true }), field(e, 'short', 'Short note (PDF)', 'text', { full: true })), drawCV,
+          () => ({ start: '', end: '', degree: 'New degree', school: '', note: '', short: '' }))),
+      sec('Software', 'Icons appear for Houdini, Blender, 3ds Max, Nuke, Katana, DaVinci Resolve and Adobe Suite.', ...list(C.software, 'program', (x) => el('div', { class: 'fields' },
+          field(x, 'name', 'Name'), field(x, 'use', 'Used for')), drawCV, () => ({ name: 'New software', use: '' }))),
+      sec('Certificates', null, ...list(C.certificates, 'certificate', (x) => el('div', { class: 'fields' },
+          field(x, 'name', 'Name'), field(x, 'from', 'From'), field(x, 'year', 'Year')), drawCV, () => ({ name: 'New certificate', from: '', year: '' }))),
+      sec('Languages', null, ...list(C.languages, 'language', (x) => el('div', { class: 'fields' },
+          field(x, 'name', 'Language'), field(x, 'level', 'Level', 'text', { placeholder: 'Native, Fluent, Conversational…' })), drawCV, () => ({ name: 'New language', level: '' }))),
+      sec('Interests', null, el('div', { class: 'fields' }, field(C, 'interests', 'One per line', 'lines', { full: true }))));
+  }
+
+  drawCredits(); drawProjects(); drawCV();
+
+  // ================= Online: sign in and publish to GitHub =================
+  function signIn() {
+    return new Promise((done) => {
+      const dlg = $('#login'); $('#login-msg').textContent = ''; $('#token').value = '';
+      $('#login-cancel').onclick = () => { dlg.close(); done(false); };
+      $('#login-go').onclick = async () => {
+        const t = $('#token').value.trim(); if (!t) return;
+        $('#login-msg').textContent = 'Checking…';
+        const old = token; token = t;
+        try {
+          const u = await gh('/user');
+          await gh(`/repos/${REPO}`);
+          try { localStorage.setItem('rany-editor-token', t); } catch {}
+          dlg.close();
+          if (!dirty) { location.reload(); return; }
+          showSignedIn(u.login); done(true);
+        } catch (e) { token = old; $('#login-msg').textContent = 'GitHub didn’t accept that key. Check it was copied in full and hasn’t expired.'; }
+      };
+      dlg.showModal();
+    });
+  }
+  function showSignedIn(login) {
+    $('#signin').hidden = false; $('#signin').classList.remove('primary');
+    $('#signin').textContent = 'Sign out';
+    $('#signin').onclick = () => { if (dirty && !confirm('Sign out and lose unpublished changes?')) return; try { localStorage.removeItem('rany-editor-token'); } catch {} dirty = false; location.reload(); };
+    setStatus(`Signed in${login ? ' as ' + login : ''} · editing the latest version`, true);
+  }
+  async function publish() {
+    if (!token && !(await signIn())) return;
+    const btn = $('#save'); btn.disabled = true; setStatus('Publishing…');
+    try {
+      await fillColours();
+      const cur = await gh(`/repos/${REPO}/contents/data/site.js?ref=${BRANCH}&t=${Date.now()}`);
+      if (loadedSha && cur.sha !== loadedSha && !confirm('Your site content was changed on GitHub after you opened the editor (maybe from another device). Publishing will replace that with what you see here. Continue?')) { setStatus('Not published.'); btn.disabled = false; return; }
+      if (!originalText) originalText = fromB64(cur.content);
+      const text = buildFile(originalText);
+      const files = [['data/site.js', new Blob([text], { type: 'text/plain' })], ...pending];
+      for (let attempt = 0; ; attempt++) {
+        const ref = await gh(`/repos/${REPO}/git/ref/heads/${BRANCH}`);
+        const base = await gh(`/repos/${REPO}/git/commits/${ref.object.sha}`);
+        const tree = [];
+        for (const [i, [path, blob]] of files.entries()) {
+          setStatus(`Publishing… uploading ${i + 1} of ${files.length}`);
+          const b = await gh(`/repos/${REPO}/git/blobs`, { method: 'POST', body: JSON.stringify({ content: await toB64(blob), encoding: 'base64' }) });
+          tree.push({ path, mode: '100644', type: 'blob', sha: b.sha });
+        }
+        const t = await gh(`/repos/${REPO}/git/trees`, { method: 'POST', body: JSON.stringify({ base_tree: base.tree.sha, tree }) });
+        const extra = files.length - 1;
+        const c = await gh(`/repos/${REPO}/git/commits`, { method: 'POST', body: JSON.stringify({ message: 'Update site from the editor' + (extra ? ` (+${extra} new file${extra > 1 ? 's' : ''})` : ''), tree: t.sha, parents: [ref.object.sha] }) });
+        try { await gh(`/repos/${REPO}/git/refs/heads/${BRANCH}`, { method: 'PATCH', body: JSON.stringify({ sha: c.sha, force: false }) }); break; }
+        catch (e) { if (e.status !== 422 || attempt >= 2) throw e; } // GitHub moved on meanwhile: try again on top of it
+      }
+      originalText = text; pending.clear();
+      loadedSha = (await gh(`/repos/${REPO}/contents/data/site.js?ref=${BRANCH}&t=${Date.now()}`)).sha;
+      dirty = false; setStatus('Published. Your site updates in about a minute.', true);
+    } catch (e) {
+      btn.disabled = false;
+      setStatus([401, 403, 404].includes(e.status) ? 'GitHub refused the change: check your access key has Contents › Read and write on rany-bechara-portfolio.' : 'Could not publish: ' + e.message);
+    }
+  }
+  async function setupOnline() {
+    $('#connect').hidden = true;
+    $('#save').textContent = 'Publish';
+    if (!token) { $('#signin').hidden = false; $('#signin').onclick = () => signIn(); setStatus('Sign in to publish your changes'); return; }
+    try { const u = await gh('/user'); showSignedIn(u.login); }
+    catch { $('#signin').hidden = false; $('#signin').onclick = () => signIn(); setStatus('Your access key no longer works (expired?). Sign in again.'); }
+  }
+
   render();
-}
+  if (ONLINE) setupOnline();
+})();
 </script>
 </body>
 </html>
