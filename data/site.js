@@ -80,7 +80,7 @@ window.SITE = {
   },
   "emailUser": "rany.bechara",
   "emailDomain": "gmail.com",
-  "goatcounter": "",
+  "goatcounter": "crispyastrologer",
   "skillshare": "https://www.skillshare.com/en/user/ranybechara",
   "social": [
     {
