@@ -75,6 +75,8 @@ h1, h2, h3, p { margin: 0; }
 .hero .label { color: #D5D8DD; }
 .hero .inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px; padding: 48px var(--pad); max-width: none; }
 .hero h1 { font-size: clamp(40px, 5.2vw, 72px); font-weight: 800; letter-spacing: -.035em; line-height: .95; color: #FFFFFF; margin-top: 16px; }
+.hero .skills { margin-top: 18px; font-family: var(--mono); font-size: 13px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.85); }
+.hero .skills i { font-style: normal; color: #FFC653; margin: 0 .7em; }
 .play { display: inline-flex; align-items: center; gap: 16px; font-family: var(--mono); font-size: 13px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: #FFFFFF; background: none; border: 0; cursor: pointer; padding: 0; }
 .play .dot { width: 64px; height: 64px; border-radius: 50%; background: #fff; display: grid; place-items: center; transition: transform .2s; }
 .play:hover .dot { transform: scale(1.06); }
